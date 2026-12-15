@@ -1,0 +1,24 @@
+nickname filter removed 4.3% of the text
+w2v | country-level age+culture+traffic, all cities
+   cities {'dev': {'assoc': 82, 'nick': 154}, 'test': {'assoc': 81, 'nick': 156}}
+   dev by weight {'0.0': 0.7504, '0.05': 0.7504, '0.1': 0.7501, '0.15': 0.7492, '0.2': 0.748, '0.3': 0.7445, '0.4': 0.7403, '0.6': 0.7304} -> 0.0
+   TEST text 0.755 -> 0.755  +0.000 [+0.000,+0.000]
+w2v | city-level census age+culture+traffic, US
+   cities {'dev': {'assoc': 15, 'nick': 80}, 'test': {'assoc': 15, 'nick': 86}}
+   dev by weight {'0.0': 0.7719, '0.05': 0.7729, '0.1': 0.7724, '0.15': 0.7719, '0.2': 0.7698, '0.3': 0.7645, '0.4': 0.7575, '0.6': 0.7433} -> 0.05
+   TEST text 0.723 -> 0.730  +0.007 [+0.004,+0.010]
+   weight 0.05: real census 0.753 vs shuffled 0.749 +- 0.001 (all US cities)
+   weight 0.3: real census 0.755 vs shuffled 0.732 +- 0.005 (all US cities)
+   w2v YOUR DATA ONLY, test: meaning=0.755 assoc=0.845 nick=0.665 MRR=0.288
+nickname filter removed 4.3% of the text
+numberbatch | country-level age+culture+traffic, all cities
+   cities {'dev': {'assoc': 83, 'nick': 150}, 'test': {'assoc': 80, 'nick': 158}}
+   dev by weight {'0.0': 0.7776, '0.05': 0.7785, '0.1': 0.7787, '0.15': 0.7786, '0.2': 0.7784, '0.3': 0.7766, '0.4': 0.7735, '0.6': 0.765} -> 0.1
+   TEST text 0.763 -> 0.764  +0.001 [-0.001,+0.003]
+numberbatch | city-level census age+culture+traffic, US
+   cities {'dev': {'assoc': 14, 'nick': 79}, 'test': {'assoc': 16, 'nick': 87}}
+   dev by weight {'0.0': 0.7902, '0.05': 0.791, '0.1': 0.7934, '0.15': 0.7932, '0.2': 0.7916, '0.3': 0.7867, '0.4': 0.783, '0.6': 0.7712} -> 0.1
+   TEST text 0.749 -> 0.756  +0.007 [+0.003,+0.011]
+   weight 0.1: real census 0.774 vs shuffled 0.767 +- 0.002 (all US cities)
+   weight 0.3: real census 0.774 vs shuffled 0.755 +- 0.004 (all US cities)
+   numberbatch YOUR DATA ONLY, test: meaning=0.764 assoc=0.861 nick=0.667 MRR=0.436

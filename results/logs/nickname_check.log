@@ -1,0 +1,34 @@
+w2v         geo    City name's own vector     assoc=0.863 nick=0.694 MRR=1.000 | vs name: assoc +0.000[+0.000,+0.000] nick +0.000[+0.000,+0.000] | vs avg: assoc - nick -
+w2v         geo    Average, PPMI              assoc=0.868 nick=0.696 MRR=0.357 | vs name: assoc +0.004[-0.014,+0.024] nick +0.002[-0.034,+0.034] | vs avg: assoc +0.000[+0.000,+0.000] nick +0.000[+0.000,+0.000]
+w2v         geo    WordFit                    assoc=0.892 nick=0.724 MRR=0.416 | vs name: assoc +0.029[+0.010,+0.048] nick +0.029[-0.009,+0.065] | vs avg: assoc +0.024[+0.014,+0.033] nick +0.028[+0.011,+0.045]
+w2v         geo    WordFit, weighted          assoc=0.897 nick=0.727 MRR=0.418 | vs name: assoc +0.034[+0.016,+0.053] nick +0.033[-0.006,+0.070] | vs avg: assoc +0.029[+0.020,+0.040] nick +0.031[+0.011,+0.051]
+w2v         geo    WordFit weighted + name    assoc=0.907 nick=0.736 MRR=0.999 | vs name: assoc +0.044[+0.031,+0.060] nick +0.041[+0.012,+0.071] | vs avg: assoc +0.040[+0.029,+0.050] nick +0.040[+0.021,+0.058]
+nickname filter removed 4.3% of the text
+w2v         nonick City name's own vector     assoc=0.863 nick=0.694 MRR=1.000 | vs name: assoc +0.000[+0.000,+0.000] nick +0.000[+0.000,+0.000] | vs avg: assoc - nick -
+w2v         nonick Average, PPMI              assoc=0.866 nick=0.682 MRR=0.350 | vs name: assoc +0.002[-0.017,+0.023] nick -0.012[-0.047,+0.020] | vs avg: assoc +0.000[+0.000,+0.000] nick +0.000[+0.000,+0.000]
+w2v         nonick WordFit                    assoc=0.890 nick=0.705 MRR=0.408 | vs name: assoc +0.027[+0.008,+0.047] nick +0.011[-0.027,+0.046] | vs avg: assoc +0.025[+0.014,+0.034] nick +0.022[+0.005,+0.039]
+w2v         nonick WordFit, weighted          assoc=0.895 nick=0.703 MRR=0.408 | vs name: assoc +0.032[+0.014,+0.051] nick +0.009[-0.028,+0.045] | vs avg: assoc +0.030[+0.019,+0.040] nick +0.021[+0.001,+0.039]
+w2v         nonick WordFit weighted + name    assoc=0.906 nick=0.716 MRR=0.999 | vs name: assoc +0.043[+0.029,+0.058] nick +0.021[-0.007,+0.050] | vs avg: assoc +0.041[+0.030,+0.052] nick +0.033[+0.014,+0.052]
+   your text + about      +0.016 [+0.011,+0.022]
+   your text + food       +0.002 [-0.003,+0.007]
+   your text + economy    +0.000 [-0.005,+0.006]
+   your text + safety     -0.004 [-0.008,-0.000]
+   your text + culture    -0.003 [-0.005,-0.000]
+   your text + w_lead     +0.019 [+0.014,+0.024]
+   your text + w_history  +0.007 [+0.003,+0.012]
+   your text + w_culture  +0.008 [+0.004,+0.013]
+   your text + w_economy  +0.009 [+0.005,+0.014]
+   your text + w_climate  -0.001 [-0.006,+0.004]
+   your text + w_traffic  +0.002 [-0.001,+0.005]
+   base 0.752; all text 0.786 +0.033 [+0.024,+0.043]
+numberbatch geo    City name's own vector     assoc=0.902 nick=0.698 MRR=1.000 | vs name: assoc +0.000[+0.000,+0.000] nick +0.000[+0.000,+0.000] | vs avg: assoc - nick -
+numberbatch geo    Average, PPMI              assoc=0.894 nick=0.722 MRR=0.484 | vs name: assoc -0.009[-0.026,+0.009] nick +0.025[-0.013,+0.059] | vs avg: assoc +0.000[+0.000,+0.000] nick +0.000[+0.000,+0.000]
+numberbatch geo    WordFit                    assoc=0.906 nick=0.735 MRR=0.580 | vs name: assoc +0.003[-0.012,+0.020] nick +0.037[-0.004,+0.073] | vs avg: assoc +0.012[+0.005,+0.020] nick +0.012[-0.005,+0.031]
+numberbatch geo    WordFit, weighted          assoc=0.910 nick=0.733 MRR=0.586 | vs name: assoc +0.008[-0.007,+0.024] nick +0.035[-0.007,+0.073] | vs avg: assoc +0.017[+0.008,+0.026] nick +0.010[-0.010,+0.031]
+numberbatch geo    WordFit weighted + name    assoc=0.926 nick=0.746 MRR=0.992 | vs name: assoc +0.024[+0.012,+0.037] nick +0.048[+0.014,+0.079] | vs avg: assoc +0.033[+0.022,+0.043] nick +0.023[+0.004,+0.043]
+nickname filter removed 4.3% of the text
+numberbatch nonick City name's own vector     assoc=0.902 nick=0.698 MRR=1.000 | vs name: assoc +0.000[+0.000,+0.000] nick +0.000[+0.000,+0.000] | vs avg: assoc - nick -
+numberbatch nonick Average, PPMI              assoc=0.891 nick=0.705 MRR=0.479 | vs name: assoc -0.011[-0.029,+0.008] nick +0.007[-0.030,+0.042] | vs avg: assoc +0.000[+0.000,+0.000] nick +0.000[+0.000,+0.000]
+numberbatch nonick WordFit                    assoc=0.903 nick=0.713 MRR=0.573 | vs name: assoc +0.001[-0.016,+0.018] nick +0.015[-0.024,+0.051] | vs avg: assoc +0.012[+0.005,+0.019] nick +0.009[-0.009,+0.027]
+numberbatch nonick WordFit, weighted          assoc=0.907 nick=0.707 MRR=0.574 | vs name: assoc +0.004[-0.011,+0.021] nick +0.009[-0.032,+0.046] | vs avg: assoc +0.015[+0.006,+0.025] nick +0.002[-0.017,+0.022]
+numberbatch nonick WordFit weighted + name    assoc=0.924 nick=0.726 MRR=0.993 | vs name: assoc +0.022[+0.010,+0.035] nick +0.028[-0.005,+0.059] | vs avg: assoc +0.033[+0.022,+0.044] nick +0.021[+0.002,+0.040]
