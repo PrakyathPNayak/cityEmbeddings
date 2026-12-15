@@ -1,0 +1,6 @@
+[project]
+name = "city-semantics"
+version = "0.1.0"
+description = "City embeddings that live in ordinary word space and reflect what cities mean to people"
+requires-python = ">=3.12"
+dependencies = ["numpy", "scipy", "pandas", "torch", "sentence-transformers", "mwparserfromhell", "tifffile", "imagecodecs", "nltk", "matplotlib"]
