@@ -1,0 +1,7 @@
+Kyoto forego [('traditional', 0.87, 27), ('fushimi', 0.0, 14), ('gion', 0.0, 10), ('sake', 0.81, 8), ('include', 1.0, 14), ('instead', 0.85, 7), ('spared', 1.0, 2), ('skipped', 0.88, 1)]
+Reykjavik currently [('although', 0.62, 15), ('mainly', 0.97, 8), ('though', 0.87, 8), ('current', 0.94, 4), ('however', 0.37, 11), ('even', 0.87, 14), ('today', 0.61, 10), ('mostly', 0.95, 10)]
+Nairobi liquidity [('capital', 0.91, 18), ('stock', 0.89, 4), ('market', 0.67, 13), ('cash', 0.88, 10), ('bank', 0.59, 9), ('securities exchange', 0.2, 2), ('transactions', 0.98, 3), ('financial', 0.8, 2)]
+drop colliding words with lower-case share < 0: n=0 {'meaning': np.float64(0.826), 'assoc': np.float64(0.909), 'nick': np.float64(0.743), 'MRR': np.float64(0.586), 'H@10': np.float64(0.795)}
+drop colliding words with lower-case share < 0.1: n=855 {'meaning': np.float64(0.824), 'assoc': np.float64(0.909), 'nick': np.float64(0.74), 'MRR': np.float64(0.582), 'H@10': np.float64(0.793)}
+drop colliding words with lower-case share < 0.25: n=1365 {'meaning': np.float64(0.824), 'assoc': np.float64(0.909), 'nick': np.float64(0.74), 'MRR': np.float64(0.578), 'H@10': np.float64(0.79)}
+drop colliding words with lower-case share < 0.5: n=2515 {'meaning': np.float64(0.819), 'assoc': np.float64(0.905), 'nick': np.float64(0.733), 'MRR': np.float64(0.572), 'H@10': np.float64(0.785)}

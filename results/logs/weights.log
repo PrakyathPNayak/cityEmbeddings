@@ -1,0 +1,9 @@
+rel 0                             meaning=0.786 assoc=0.884 nick=0.687 MRR=0.417 H@1=0.309 H@10=0.633
+rel 30                            meaning=0.788 assoc=0.885 nick=0.690 MRR=0.415 H@1=0.307 H@10=0.632
+rel 100                           meaning=0.788 assoc=0.884 nick=0.691 MRR=0.410 H@1=0.300 H@10=0.621
+rel 300                           meaning=0.786 assoc=0.882 nick=0.690 MRR=0.404 H@1=0.295 H@10=0.612
+rel 1000                          meaning=0.783 assoc=0.878 nick=0.688 MRR=0.395 H@1=0.288 H@10=0.607
+pass 0                            meaning=0.798 assoc=0.892 nick=0.703 MRR=0.418 H@1=0.314 H@10=0.628
+{'landmarks': 1.0, 'reviews': 2.0, 'traffic': 1.0, 'about': 2.0, 'food': 1.0, 'economy': 1.0, 'safety': 0.0, 'culture': 0.0, 'w_lead': 2.0, 'w_history': 0.5, 'w_culture': 1.0, 'w_economy': 1.0, 'w_climate': 1.0, 'w_traffic': 0.0}
+pass 1                            meaning=0.798 assoc=0.892 nick=0.703 MRR=0.418 H@1=0.314 H@10=0.628
+{'landmarks': 1.0, 'reviews': 2.0, 'traffic': 1.0, 'about': 2.0, 'food': 1.0, 'economy': 1.0, 'safety': 0.0, 'culture': 0.0, 'w_lead': 2.0, 'w_history': 0.5, 'w_culture': 1.0, 'w_economy': 1.0, 'w_climate': 1.0, 'w_traffic': 0.0}
