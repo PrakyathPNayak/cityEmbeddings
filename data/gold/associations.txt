@@ -1,0 +1,164 @@
+# city|associations. LLM-authored from general knowledge BEFORE any method was run. Never used for training.
+Paris|romance fashion museum cafe elegance art cuisine chic love perfume
+London|royalty finance theatre monarchy rain pubs multicultural parliament banking buses
+Rome|ancient ruins emperors catholic empire basilica gladiators pasta papal antiquity
+Venice|canals gondola romantic carnival masks bridges lagoon flooding palaces glass
+Florence|renaissance sculpture art leather painting cathedral frescoes museum
+Milan|fashion design opera football luxury business stylish cathedral
+Naples|pizza volcano mafia chaotic archaeology port baroque
+Barcelona|architecture beach football tapas modernist nightlife gothic sunny
+Madrid|museum football royal tapas nightlife bullfighting plaza capital
+Seville|flamenco bullfighting moorish cathedral oranges heat
+Lisbon|trams hills tiles seafood explorers fado sunny river
+Porto|wine river bridges tiles cellars
+Amsterdam|canals bicycles cannabis museum tolerant prostitution tulips painters
+Berlin|wall nightclubs techno history cold-war art alternative war
+Munich|beer festival football cars alpine lederhosen
+Hamburg|port harbor shipping music nightlife warehouses
+Frankfurt|banking finance airport skyscrapers stock trade
+Cologne|cathedral carnival beer gothic perfume
+Dresden|bombing baroque porcelain opera reconstruction
+Vienna|classical music opera waltz imperial coffeehouses palaces composers
+Salzburg|music baroque composer alps festival
+Prague|castle beer medieval bridge bohemian gothic
+Budapest|baths thermal bridges danube ruin parliament
+Krakow|medieval castle jewish square university
+Warsaw|uprising reconstruction ghetto communist war
+Athens|ancient democracy ruins philosophy temple mythology olympic
+Istanbul|mosques bazaar ottoman byzantine minarets strait spices cats
+Moscow|communist kremlin winter domes ballet power cold
+Copenhagen|bicycles design hygge harbor mermaid cozy
+Stockholm|islands design archipelago nobel clean
+Oslo|fjord skiing expensive peace vikings
+Helsinki|sauna design cold islands modernist
+Reykjavik|geothermal volcano aurora glaciers vikings cold
+Dublin|pubs beer literature rain friendly music
+Edinburgh|castle festival whisky medieval kilts comedy ghosts
+Glasgow|shipbuilding football industrial music working-class
+Liverpool|football music docks maritime
+Manchester|football industrial music cotton factories
+Oxford|university colleges scholars libraries academic spires
+Cambridge|university colleges scholars science rowing academic
+Brussels|chocolate waffles beer bureaucracy comics lobbying
+Geneva|watches diplomacy banking lake humanitarian luxury
+Zurich|banking wealth lake expensive clean
+Monaco|casino yachts luxury racing millionaires
+Cannes|film festival glamour celebrities yachts
+Marseille|port seafood immigrants crime soap
+Lyon|gastronomy silk restaurants cuisine
+Bordeaux|wine vineyards chateau
+Kyoto|temples shrines geisha zen gardens traditional tea imperial kimono bamboo
+Tokyo|neon crowded technology anime sushi skyscrapers trains fashion futuristic
+Osaka|food merchants castle comedy nightlife
+Hiroshima|atomic bomb peace memorial survivors
+Nagasaki|atomic bomb port christians memorial
+Sapporo|snow beer skiing winter ramen
+Seoul|technology cosmetics pop palaces skyscrapers kimchi shopping
+Busan|beach port seafood film
+Beijing|imperial palace smog communist hutongs emperors bureaucracy
+Shanghai|skyscrapers finance modern commerce colonial futuristic
+Shenzhen|electronics manufacturing startups factories technology
+Guangzhou|trade manufacturing cantonese dim commerce
+Chengdu|pandas spicy teahouses hotpot
+Macau|casino gambling colonial gamblers
+Singapore|clean orderly hawker finance multicultural humid strict efficient
+Bangkok|temples traffic nightlife street-food massage tuk-tuk markets hot
+Phuket|beach resort island diving nightlife
+Jakarta|traffic congestion flooding crowded pollution
+Manila|traffic jeepneys slums crowded typhoon catholic
+Hanoi|scooters pho colonial lakes communist
+Kathmandu|temples mountains trekking backpackers stupas earthquake
+Lhasa|buddhist monastery monks altitude pilgrims
+Mumbai|film slums crowded monsoon finance trains glamour
+Delhi|pollution mughal crowded street-food politics chaos
+Kolkata|intellectual literature colonial trams poverty sweets
+Chennai|temples classical music heat automobile cricket
+Bangalore|software startups gardens traffic outsourcing engineers pubs
+Hyderabad|biryani pearls software mosques minarets
+Jaipur|palaces forts pink jewelry elephants royal
+Varanasi|ganges pilgrims cremation holy hindu sacred silk
+Agra|mausoleum marble mughal tourists
+Lahore|mughal food gardens mosques poets
+Karachi|port violence crowded commerce
+Dhaka|rickshaws garments crowded factories flooding
+Dubai|luxury skyscrapers malls desert expatriates gold wealth
+Mecca|pilgrimage islam holy hajj sacred pilgrims
+Medina|pilgrimage mosque prophet islam holy
+Jerusalem|holy religion pilgrimage conflict sacred temple biblical
+Baghdad|war caliphate bombings occupation
+Tehran|revolution mountains bazaar traffic mosques
+Beirut|nightlife war explosion banking cosmopolitan
+Damascus|ancient souk war mosque
+Cairo|pyramids pharaohs traffic mosques museum chaos desert
+Alexandria|library lighthouse mediterranean ancient hellenistic
+Marrakech|souks spices palaces desert riads snake
+Casablanca|film port business mosque
+Timbuktu|desert manuscripts remote caravan
+Nairobi|safari wildlife slums startups traffic
+Johannesburg|gold apartheid crime mining
+Lagos|crowded traffic music oil hustle entrepreneurs
+Havana|cigars cars revolution rum salsa music colonial
+Chicago|architecture gangsters jazz pizza windy skyscrapers blues
+Boston|revolution universities history irish baseball marathon seafood
+Detroit|cars automobile bankruptcy motown decay techno factories
+Seattle|coffee rain grunge technology software aquarium
+Philadelphia|liberty independence cheesesteak history founding
+Houston|space oil energy sprawl astronauts humid
+Dallas|oil cowboys football business assassination
+Austin|music startups barbecue university weird
+Denver|mountains skiing beer altitude cannabis
+Miami|beach nightlife cubans latin glamour hurricanes retirees
+Orlando|theme-park families vacation attractions rides
+Nashville|country music songwriters honky-tonk guitars
+Memphis|blues barbecue soul music rock
+Atlanta|hip-hop civil-rights airport olympic traffic
+Baltimore|crime harbor crabs drugs
+Pittsburgh|steel bridges rivers football industrial
+Cleveland|rust rock industrial decline
+Milwaukee|beer breweries motorcycles
+Minneapolis|cold lakes theater music
+Portland|hipster beer bicycles coffee roses
+Honolulu|beach surfing volcano resort military tropical
+Anchorage|wilderness snow glaciers bears
+Savannah|antebellum haunted squares oaks historic
+Charleston|antebellum slavery historic plantation
+Toronto|multicultural tower hockey finance immigrants
+Montreal|french festival hockey bagels jazz
+Vancouver|mountains ocean film expensive rain
+Quebec|french fortifications winter carnival
+Calgary|oil rodeo cowboys stampede
+Sydney|opera harbor beach surfing bridge sunny
+Melbourne|coffee sport arts laneways tennis
+Brisbane|river sunny subtropical
+Auckland|sailing harbor volcano rugby
+Wellington|wind film harbor government
+Acapulco|beach resort cliff divers drugs
+Cancun|beach resort spring-break nightlife
+Tijuana|border drugs migrants crime
+Bogota|altitude emeralds coffee bicycles
+Medellin|cartel drugs innovation flowers
+Cartagena|colonial walls caribbean pirates
+Lima|ceviche colonial gastronomy fog
+Cusco|inca altitude ruins trekking
+Quito|altitude colonial churches equator
+Brasilia|modernist planned architecture government
+Santiago|andes wine smog earthquake
+Montevideo|beach tango meat relaxed
+Ushuaia|antarctic remote cruise penguins
+Las Vegas|casino gambling neon shows entertainment weddings nightlife poker desert
+New York|skyscrapers finance theater immigrants diverse fast taxi fashion art
+Los Angeles|film celebrities traffic beach entertainment sprawl smog sunny
+San Francisco|technology gay hippies fog bridge startups hills earthquake
+New Orleans|jazz carnival voodoo hurricane cajun bourbon
+San Diego|beach navy zoo sunny surfing
+Salt Lake City|mormon skiing mountains temple
+Hong Kong|skyscrapers finance dim harbor crowded shopping protest
+Rio de Janeiro|carnival beach samba favela bikini soccer
+Sao Paulo|traffic skyscrapers immigrants business graffiti helicopters
+Buenos Aires|tango steak european soccer psychoanalysis
+Mexico City|aztec traffic tacos museum pollution murals
+Cape Town|mountain wine beach apartheid scenic
+Tel Aviv|beach nightlife startups gay bauhaus
+Abu Dhabi|oil wealth mosque desert racing
+Kuala Lumpur|skyscrapers towers multicultural malls humid
+Saint Petersburg|palaces museum tsars canals ballet revolution
