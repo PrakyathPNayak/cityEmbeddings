@@ -1,0 +1,32 @@
+cities whose own name token is in their evidence bag: 23 [np.str_('Bath'), np.str_('Boulder'), np.str_('Buffalo'), np.str_('Delta'), np.str_('Erode'), np.str_('Hisar'), np.str_('Hue'), np.str_('Lira'), np.str_('Male'), np.str_('Mesa')]
+wordfit                           meaning=0.786 assoc=0.884 nick=0.687 MRR=0.417 H@1=0.309 H@10=0.633
+whitened raw name                 meaning=0.734 assoc=0.846 nick=0.623 MRR=1.000 H@1=1.000 H@10=1.000
+whitened ridge                    meaning=0.711 assoc=0.801 nick=0.621 MRR=0.231 H@1=0.121 H@10=0.471
+whitened gloss                    meaning=0.743 assoc=0.820 nick=0.667 MRR=0.196 H@1=0.103 H@10=0.380
+wordfit {'verb': 0.15}            meaning=0.788 assoc=0.886 nick=0.691 MRR=0.414 H@1=0.306 H@10=0.637
+wordfit {'verb': 0.3}             meaning=0.788 assoc=0.882 nick=0.693 MRR=0.406 H@1=0.296 H@10=0.629
+wordfit+gloss 0.3                 meaning=0.788 assoc=0.882 nick=0.694 MRR=0.411 H@1=0.304 H@10=0.629
+wordfit+gloss 0.6                 meaning=0.786 assoc=0.876 nick=0.696 MRR=0.392 H@1=0.283 H@10=0.610
+wordfit+ridge 0.3                 meaning=0.787 assoc=0.885 nick=0.689 MRR=0.419 H@1=0.303 H@10=0.646
+wordfit+ridge 0.6                 meaning=0.784 assoc=0.880 nick=0.688 MRR=0.400 H@1=0.280 H@10=0.648
+wordfit+raw name 0.3 (known city) meaning=0.792 assoc=0.893 nick=0.690 MRR=0.974 H@1=0.960 H@10=0.995
+wordfit+raw name 0.6 (known city) meaning=0.792 assoc=0.896 nick=0.687 MRR=1.000 H@1=1.000 H@10=1.000
+wordfit+raw name 1 (known city)   meaning=0.788 assoc=0.895 nick=0.681 MRR=1.000 H@1=1.000 H@10=1.000
+enc docs whitened                 meaning=0.731 assoc=0.794 nick=0.668
+/home/prakyathpnayak/Documents/programming/job_stuff/citySemantics/src/neural.py:26: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:916.)
+  W = W.tocoo(); return torch.sparse_coo_tensor(np.stack([W.row, W.col]), W.data, W.shape, dtype=torch.float32, device=dev).coalesce()
+citylens white {'ground': 1.0, 'name': 0.0}meaning=0.743 assoc=0.835 nick=0.651 MRR=0.344 H@1=0.236 H@10=0.559
+   177s
+     + wordfit                    meaning=0.778 assoc=0.876 nick=0.680 MRR=0.404 H@1=0.293 H@10=0.625
+citylens white {'ground': 1.0, 'name': 0.3}meaning=0.755 assoc=0.861 nick=0.648 MRR=0.408 H@1=0.293 H@10=0.636
+   179s
+     + wordfit                    meaning=0.782 assoc=0.886 nick=0.677 MRR=0.434 H@1=0.324 H@10=0.652
+citylens white {'ground': 1.0, 'name': 1.0}meaning=0.753 assoc=0.856 nick=0.649 MRR=0.417 H@1=0.302 H@10=0.652
+   179s
+     + wordfit                    meaning=0.782 assoc=0.884 nick=0.679 MRR=0.444 H@1=0.335 H@10=0.660
+citylens white {'ground': 0.0, 'name': 1.0}meaning=0.749 assoc=0.850 nick=0.648 MRR=0.418 H@1=0.303 H@10=0.659
+   157s
+     + wordfit                    meaning=0.781 assoc=0.883 nick=0.679 MRR=0.445 H@1=0.335 H@10=0.665
+citylens white {'ground': 1.0, 'name': 0.3, 'kind': 'ppmi'}meaning=0.759 assoc=0.868 nick=0.649 MRR=0.414 H@1=0.302 H@10=0.637
+   180s
+     + wordfit                    meaning=0.784 assoc=0.889 nick=0.678 MRR=0.436 H@1=0.326 H@10=0.656
