@@ -1,0 +1,71 @@
+{
+ "mpnet: city name only": {
+  "assoc": 0.7841914249624724,
+  "nick": 0.6276605617144503,
+  "meaning": 0.7059259933384614
+ },
+ "mpnet: cleaned descriptions": {
+  "assoc": 0.8354231968112008,
+  "nick": 0.6934061680868021,
+  "meaning": 0.7644146824490015,
+  "vs mpnet name": [
+   0.058488689110540164,
+   0.03353441456200507,
+   0.08226653236584625
+  ]
+ },
+ "mpnet: cleaned descriptions, only the data you listed": {
+  "assoc": 0.803761178542194,
+  "nick": 0.6618243115568203,
+  "meaning": 0.7327927450495071,
+  "vs mpnet name": [
+   0.026866751711045883,
+   0.0027438796992796835,
+   0.050628432952168366
+  ]
+ },
+ "mpnet: descriptions + 0.3 x name": {
+  "assoc": 0.8438749891677685,
+  "nick": 0.6981431345821374,
+  "meaning": 0.771009061874953,
+  "vs mpnet name": [
+   0.06508306853649155,
+   0.04479618520409447,
+   0.08522543240764806
+  ]
+ },
+ "mpnet: descriptions + 0.5 x name": {
+  "assoc": 0.8439960177037606,
+  "nick": 0.6959059912272709,
+  "meaning": 0.7699510044655158,
+  "vs mpnet name": [
+   0.06402501112705448,
+   0.04610275296473892,
+   0.08226368301129842
+  ]
+ },
+ "mpnet: descriptions + 1.0 x name": {
+  "assoc": 0.8389552054212155,
+  "nick": 0.6869909085759797,
+  "meaning": 0.7629730569985975,
+  "vs mpnet name": [
+   0.05704706366013622,
+   0.04335836089439918,
+   0.07101895930003019
+  ]
+ },
+ "reference (results/final.json, own spaces)": {
+  "w2v | City name's own vector": 0.778693293529918,
+  "w2v | Average, PPMI": 0.7740507847002736,
+  "w2v | WordFit": 0.7975949235702106,
+  "w2v | WordFit + name": 0.8099207589119717,
+  "glove | City name's own vector": 0.7355706872865384,
+  "glove | Average, PPMI": 0.7436736830540773,
+  "glove | WordFit": 0.7804857024084866,
+  "glove | WordFit + name": 0.7872400151642307,
+  "numberbatch | City name's own vector": 0.7966642628592295,
+  "numberbatch | Average, PPMI": 0.7998381328688646,
+  "numberbatch | WordFit": 0.8098993550130891,
+  "numberbatch | WordFit + name": 0.8267569078493628
+ }
+}

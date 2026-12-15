@@ -1,0 +1,18 @@
+mpnet: city name only                                   meaning=0.706 assoc=0.784 nick=0.628
+mpnet: cleaned descriptions                             meaning=0.764 assoc=0.835 nick=0.693  vs name +0.058[+0.034,+0.082]
+mpnet: cleaned descriptions, only the data you listed   meaning=0.733 assoc=0.804 nick=0.662  vs name +0.027[+0.003,+0.051]
+mpnet: descriptions + 0.3 x name                        meaning=0.771 assoc=0.844 nick=0.698  vs name +0.065[+0.045,+0.085]
+mpnet: descriptions + 0.5 x name                        meaning=0.770 assoc=0.844 nick=0.696  vs name +0.064[+0.046,+0.082]
+mpnet: descriptions + 1.0 x name                        meaning=0.763 assoc=0.839 nick=0.687  vs name +0.057[+0.043,+0.071]
+w2v | City name's own vector                            meaning=0.779
+w2v | Average, PPMI                                     meaning=0.774
+w2v | WordFit                                           meaning=0.798
+w2v | WordFit + name                                    meaning=0.810
+glove | City name's own vector                          meaning=0.736
+glove | Average, PPMI                                   meaning=0.744
+glove | WordFit                                         meaning=0.780
+glove | WordFit + name                                  meaning=0.787
+numberbatch | City name's own vector                    meaning=0.797
+numberbatch | Average, PPMI                             meaning=0.800
+numberbatch | WordFit                                   meaning=0.810
+numberbatch | WordFit + name                            meaning=0.827
