@@ -1,0 +1,49 @@
+nickname filter removed 4.3% of the text
+w2v         City name's own vector      meaning=0.779 assoc=0.863 nick=0.694 MRR=1.000 H@1=1.000 H@10=1.000
+w2v         Always the mean city        meaning=0.488 assoc=0.501 nick=0.476 MRR=0.001 H@1=0.000 H@10=0.000  vs City -0.290[-0.323,-0.257]
+w2v         Numbers as words only       meaning=0.604 assoc=0.631 nick=0.577 MRR=0.034 H@1=0.011 H@10=0.064  vs City -0.175[-0.205,-0.144]
+w2v         Average, plain              meaning=0.764 assoc=0.856 nick=0.671 MRR=0.328 H@1=0.221 H@10=0.542  vs City -0.015[-0.036,+0.005]
+w2v         Average, tf-idf             meaning=0.772 assoc=0.863 nick=0.681 MRR=0.342 H@1=0.236 H@10=0.553  vs City -0.007[-0.026,+0.012]
+w2v         Average, PPMI               meaning=0.774 assoc=0.866 nick=0.682 MRR=0.350 H@1=0.246 H@10=0.562  vs City -0.005[-0.024,+0.014]
+w2v         kNN cities                  meaning=0.691 assoc=0.752 nick=0.629 MRR=0.085 H@1=0.006 H@10=0.268  vs City -0.088[-0.110,-0.068]  vs Average, -0.083[-0.108,-0.059]
+w2v         Ridge regression            meaning=0.726 assoc=0.803 nick=0.649 MRR=0.232 H@1=0.122 H@10=0.468  vs City -0.052[-0.071,-0.034]  vs Average, -0.048[-0.069,-0.027]
+w2v         Anchored ridge              meaning=0.755 assoc=0.838 nick=0.673 MRR=0.280 H@1=0.164 H@10=0.533  vs City -0.023[-0.041,-0.006]  vs Average, -0.019[-0.037,-0.001]
+w2v         MLP + contrastive           meaning=0.721 assoc=0.801 nick=0.642 MRR=0.240 H@1=0.127 H@10=0.487  vs City -0.058[-0.076,-0.039]  vs Average, -0.053[-0.074,-0.032]
+/home/prakyathpnayak/Documents/programming/job_stuff/citySemantics/src/neural.py:26: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/Context.cpp:916.)
+  W = W.tocoo(); return torch.sparse_coo_tensor(np.stack([W.row, W.col]), W.data, W.shape, dtype=torch.float32, device=dev).coalesce()
+w2v         CityLens (trained)          meaning=0.753 assoc=0.842 nick=0.663 MRR=0.405 H@1=0.292 H@10=0.629  vs City -0.026[-0.051,-0.003]  vs Average, -0.021[-0.042,-0.002]
+w2v         WordFit                     meaning=0.798 assoc=0.890 nick=0.705 MRR=0.408 H@1=0.302 H@10=0.629  vs City +0.019[-0.001,+0.038]  vs Average, +0.024[+0.013,+0.034]
+w2v         WordFit, only the data you listedmeaning=0.755 assoc=0.845 nick=0.666 MRR=0.286 H@1=0.188 H@10=0.478  vs City -0.023[-0.043,-0.003]  vs Average, -0.019[-0.034,-0.003]
+w2v         WordFit + CityLens          meaning=0.782 assoc=0.877 nick=0.687 MRR=0.430 H@1=0.322 H@10=0.649  vs City +0.004[-0.018,+0.024]  vs Average, +0.008[-0.005,+0.021]
+w2v         WordFit + name              meaning=0.810 assoc=0.904 nick=0.716 MRR=0.999 H@1=0.998 H@10=1.000  vs City +0.031[+0.015,+0.047]  vs Average, +0.036[+0.026,+0.046]
+Ridge regression country held out {'meaning': 0.697, 'MRR': 0.148}
+WordFit country held out {'meaning': 0.798, 'MRR': 0.408}
+nickname filter removed 4.3% of the text
+glove       City name's own vector      meaning=0.736 assoc=0.856 nick=0.615 MRR=1.000 H@1=1.000 H@10=1.000
+glove       Always the mean city        meaning=0.512 assoc=0.505 nick=0.520 MRR=0.002 H@1=0.000 H@10=0.002  vs City -0.223[-0.256,-0.189]
+glove       Numbers as words only       meaning=0.598 assoc=0.626 nick=0.571 MRR=0.027 H@1=0.007 H@10=0.055  vs City -0.137[-0.169,-0.106]
+glove       Average, plain              meaning=0.731 assoc=0.836 nick=0.626 MRR=0.303 H@1=0.203 H@10=0.500  vs City -0.004[-0.025,+0.016]
+glove       Average, tf-idf             meaning=0.742 assoc=0.848 nick=0.635 MRR=0.333 H@1=0.231 H@10=0.534  vs City +0.006[-0.013,+0.025]
+glove       Average, PPMI               meaning=0.744 assoc=0.847 nick=0.640 MRR=0.327 H@1=0.229 H@10=0.526  vs City +0.008[-0.012,+0.029]
+glove       kNN cities                  meaning=0.636 assoc=0.726 nick=0.546 MRR=0.080 H@1=0.004 H@10=0.256  vs City -0.100[-0.123,-0.076]  vs Average, -0.108[-0.131,-0.084]
+glove       Ridge regression            meaning=0.678 assoc=0.766 nick=0.589 MRR=0.213 H@1=0.109 H@10=0.424  vs City -0.058[-0.080,-0.035]  vs Average, -0.066[-0.090,-0.041]
+glove       Anchored ridge              meaning=0.709 assoc=0.804 nick=0.614 MRR=0.283 H@1=0.170 H@10=0.527  vs City -0.027[-0.048,-0.006]  vs Average, -0.035[-0.057,-0.014]
+glove       WordFit                     meaning=0.780 assoc=0.875 nick=0.686 MRR=0.420 H@1=0.334 H@10=0.590  vs City +0.045[+0.020,+0.069]  vs Average, +0.037[+0.021,+0.053]
+glove       WordFit, only the data you listedmeaning=0.749 assoc=0.838 nick=0.660 MRR=0.313 H@1=0.239 H@10=0.457  vs City +0.013[-0.012,+0.039]  vs Average, +0.005[-0.015,+0.026]
+glove       WordFit + name              meaning=0.787 assoc=0.895 nick=0.680 MRR=0.999 H@1=0.998 H@10=1.000  vs City +0.052[+0.034,+0.069]  vs Average, +0.044[+0.030,+0.058]
+nickname filter removed 4.3% of the text
+numberbatch City name's own vector      meaning=0.797 assoc=0.901 nick=0.693 MRR=1.000 H@1=1.000 H@10=1.000
+numberbatch Always the mean city        meaning=0.474 assoc=0.481 nick=0.466 MRR=0.003 H@1=0.000 H@10=0.002  vs City -0.323[-0.355,-0.291]
+numberbatch Numbers as words only       meaning=0.612 assoc=0.649 nick=0.575 MRR=0.054 H@1=0.018 H@10=0.116  vs City -0.185[-0.218,-0.153]
+numberbatch Average, plain              meaning=0.786 assoc=0.878 nick=0.694 MRR=0.453 H@1=0.323 H@10=0.714  vs City -0.010[-0.031,+0.011]
+numberbatch Average, tf-idf             meaning=0.802 assoc=0.894 nick=0.710 MRR=0.469 H@1=0.340 H@10=0.719  vs City +0.005[-0.014,+0.025]
+numberbatch Average, PPMI               meaning=0.800 assoc=0.892 nick=0.708 MRR=0.479 H@1=0.355 H@10=0.724  vs City +0.003[-0.017,+0.024]
+numberbatch kNN cities                  meaning=0.704 assoc=0.777 nick=0.632 MRR=0.131 H@1=0.026 H@10=0.370  vs City -0.092[-0.113,-0.071]  vs Average, -0.096[-0.119,-0.072]
+numberbatch Ridge regression            meaning=0.757 assoc=0.826 nick=0.688 MRR=0.302 H@1=0.173 H@10=0.597  vs City -0.039[-0.057,-0.022]  vs Average, -0.042[-0.063,-0.022]
+numberbatch Anchored ridge              meaning=0.790 assoc=0.868 nick=0.712 MRR=0.395 H@1=0.260 H@10=0.685  vs City -0.007[-0.024,+0.010]  vs Average, -0.010[-0.025,+0.006]
+numberbatch MLP + contrastive           meaning=0.753 assoc=0.824 nick=0.682 MRR=0.347 H@1=0.198 H@10=0.663  vs City -0.044[-0.062,-0.025]  vs Average, -0.047[-0.068,-0.025]
+numberbatch CityLens (trained)          meaning=0.799 assoc=0.897 nick=0.702 MRR=0.571 H@1=0.452 H@10=0.796  vs City +0.003[-0.018,+0.023]  vs Average, -0.001[-0.015,+0.013]
+numberbatch WordFit                     meaning=0.810 assoc=0.905 nick=0.715 MRR=0.573 H@1=0.454 H@10=0.794  vs City +0.013[-0.007,+0.034]  vs Average, +0.010[+0.000,+0.020]
+numberbatch WordFit, only the data you listedmeaning=0.767 assoc=0.862 nick=0.672 MRR=0.436 H@1=0.321 H@10=0.663  vs City -0.029[-0.051,-0.007]  vs Average, -0.032[-0.049,-0.016]
+numberbatch WordFit + CityLens          meaning=0.816 assoc=0.912 nick=0.720 MRR=0.597 H@1=0.480 H@10=0.804  vs City +0.019[-0.001,+0.039]  vs Average, +0.016[+0.007,+0.025]
+numberbatch WordFit + name              meaning=0.827 assoc=0.923 nick=0.731 MRR=0.990 H@1=0.984 H@10=0.999  vs City +0.030[+0.013,+0.047]  vs Average, +0.027[+0.016,+0.038]

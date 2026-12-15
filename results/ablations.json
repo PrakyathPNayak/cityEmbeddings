@@ -1,0 +1,783 @@
+{
+ "groups": {
+  "all text": {
+   "meaning": 0.7857,
+   "assoc": 0.8842,
+   "nick": 0.6871,
+   "MRR": 0.4084,
+   "H@10": 0.6286
+  },
+  "your text (landmarks+reviews+traffic)": {
+   "meaning": 0.7524,
+   "assoc": 0.8465,
+   "nick": 0.6584,
+   "MRR": 0.2879,
+   "H@10": 0.479,
+   "diff": [
+    -0.0332,
+    -0.0429,
+    -0.0238
+   ]
+  }
+ },
+ "alone": {
+  "landmarks": {
+   "meaning": 0.7189,
+   "assoc": 0.8122,
+   "nick": 0.6256,
+   "MRR": 0.1837,
+   "H@10": 0.3212
+  },
+  "reviews": {
+   "meaning": 0.7361,
+   "assoc": 0.8292,
+   "nick": 0.6431,
+   "MRR": 0.2217,
+   "H@10": 0.3826
+  },
+  "traffic": {
+   "meaning": 0.6803,
+   "assoc": 0.745,
+   "nick": 0.6156,
+   "MRR": 0.1521,
+   "H@10": 0.2875
+  },
+  "about": {
+   "meaning": 0.7157,
+   "assoc": 0.7946,
+   "nick": 0.6369,
+   "MRR": 0.1866,
+   "H@10": 0.3191
+  },
+  "food": {
+   "meaning": 0.6656,
+   "assoc": 0.7425,
+   "nick": 0.5886,
+   "MRR": 0.0954,
+   "H@10": 0.1833
+  },
+  "economy": {
+   "meaning": 0.6245,
+   "assoc": 0.6893,
+   "nick": 0.5598,
+   "MRR": 0.0737,
+   "H@10": 0.1358
+  },
+  "safety": {
+   "meaning": 0.5801,
+   "assoc": 0.6371,
+   "nick": 0.5231,
+   "MRR": 0.028,
+   "H@10": 0.0536
+  },
+  "culture": {
+   "meaning": 0.527,
+   "assoc": 0.558,
+   "nick": 0.496,
+   "MRR": 0.0083,
+   "H@10": 0.0147
+  },
+  "w_lead": {
+   "meaning": 0.685,
+   "assoc": 0.7512,
+   "nick": 0.6187,
+   "MRR": 0.195,
+   "H@10": 0.3273
+  },
+  "w_history": {
+   "meaning": 0.6605,
+   "assoc": 0.7253,
+   "nick": 0.5958,
+   "MRR": 0.1627,
+   "H@10": 0.2914
+  },
+  "w_culture": {
+   "meaning": 0.6686,
+   "assoc": 0.7358,
+   "nick": 0.6015,
+   "MRR": 0.1389,
+   "H@10": 0.2369
+  },
+  "w_economy": {
+   "meaning": 0.6455,
+   "assoc": 0.7042,
+   "nick": 0.5868,
+   "MRR": 0.1218,
+   "H@10": 0.2153
+  },
+  "w_climate": {
+   "meaning": 0.605,
+   "assoc": 0.6553,
+   "nick": 0.5548,
+   "MRR": 0.0727,
+   "H@10": 0.1401
+  },
+  "w_traffic": {
+   "meaning": 0.6037,
+   "assoc": 0.6538,
+   "nick": 0.5537,
+   "MRR": 0.098,
+   "H@10": 0.185
+  }
+ },
+ "add": {
+  "about": {
+   "meaning": 0.7686,
+   "assoc": 0.8633,
+   "nick": 0.6739,
+   "MRR": 0.3367,
+   "H@10": 0.5387,
+   "diff": [
+    0.0162,
+    0.0111,
+    0.0217
+   ]
+  },
+  "food": {
+   "meaning": 0.7541,
+   "assoc": 0.8481,
+   "nick": 0.66,
+   "MRR": 0.2925,
+   "H@10": 0.4851,
+   "diff": [
+    0.0016,
+    -0.0032,
+    0.0065
+   ]
+  },
+  "economy": {
+   "meaning": 0.7528,
+   "assoc": 0.8471,
+   "nick": 0.6586,
+   "MRR": 0.2923,
+   "H@10": 0.4751,
+   "diff": [
+    0.0004,
+    -0.0047,
+    0.0059
+   ]
+  },
+  "safety": {
+   "meaning": 0.7481,
+   "assoc": 0.8427,
+   "nick": 0.6535,
+   "MRR": 0.2853,
+   "H@10": 0.4751,
+   "diff": [
+    -0.0043,
+    -0.0083,
+    -0.0
+   ]
+  },
+  "culture": {
+   "meaning": 0.7497,
+   "assoc": 0.8435,
+   "nick": 0.656,
+   "MRR": 0.2875,
+   "H@10": 0.479,
+   "diff": [
+    -0.0027,
+    -0.0053,
+    -0.0002
+   ]
+  },
+  "w_lead": {
+   "meaning": 0.7714,
+   "assoc": 0.8669,
+   "nick": 0.676,
+   "MRR": 0.3379,
+   "H@10": 0.543,
+   "diff": [
+    0.019,
+    0.0137,
+    0.0243
+   ]
+  },
+  "w_history": {
+   "meaning": 0.7595,
+   "assoc": 0.852,
+   "nick": 0.667,
+   "MRR": 0.3207,
+   "H@10": 0.5205,
+   "diff": [
+    0.0071,
+    0.003,
+    0.0117
+   ]
+  },
+  "w_culture": {
+   "meaning": 0.7605,
+   "assoc": 0.855,
+   "nick": 0.6661,
+   "MRR": 0.3125,
+   "H@10": 0.5106,
+   "diff": [
+    0.0081,
+    0.0038,
+    0.0125
+   ]
+  },
+  "w_economy": {
+   "meaning": 0.7619,
+   "assoc": 0.8558,
+   "nick": 0.668,
+   "MRR": 0.3244,
+   "H@10": 0.5227,
+   "diff": [
+    0.0095,
+    0.0046,
+    0.0144
+   ]
+  },
+  "w_climate": {
+   "meaning": 0.7513,
+   "assoc": 0.8479,
+   "nick": 0.6548,
+   "MRR": 0.2923,
+   "H@10": 0.4903,
+   "diff": [
+    -0.0011,
+    -0.006,
+    0.0038
+   ]
+  },
+  "w_traffic": {
+   "meaning": 0.7542,
+   "assoc": 0.8483,
+   "nick": 0.6601,
+   "MRR": 0.3044,
+   "H@10": 0.5015,
+   "diff": [
+    0.0018,
+    -0.0013,
+    0.0049
+   ]
+  }
+ },
+ "remove": {
+  "landmarks": {
+   "meaning": 0.7828,
+   "assoc": 0.8807,
+   "nick": 0.6849,
+   "MRR": 0.4032,
+   "H@10": 0.6169,
+   "diff": [
+    -0.0028,
+    -0.0055,
+    -0.0001
+   ]
+  },
+  "reviews": {
+   "meaning": 0.7825,
+   "assoc": 0.8794,
+   "nick": 0.6856,
+   "MRR": 0.3961,
+   "H@10": 0.6152,
+   "diff": [
+    -0.0031,
+    -0.0059,
+    -0.0004
+   ]
+  },
+  "traffic": {
+   "meaning": 0.7842,
+   "assoc": 0.884,
+   "nick": 0.6843,
+   "MRR": 0.4009,
+   "H@10": 0.6213,
+   "diff": [
+    -0.0015,
+    -0.0041,
+    0.0012
+   ]
+  },
+  "about": {
+   "meaning": 0.7785,
+   "assoc": 0.877,
+   "nick": 0.68,
+   "MRR": 0.3859,
+   "H@10": 0.5984,
+   "diff": [
+    -0.0071,
+    -0.01,
+    -0.0045
+   ]
+  },
+  "food": {
+   "meaning": 0.7851,
+   "assoc": 0.8831,
+   "nick": 0.6871,
+   "MRR": 0.4054,
+   "H@10": 0.6243,
+   "diff": [
+    -0.0006,
+    -0.0033,
+    0.0021
+   ]
+  },
+  "economy": {
+   "meaning": 0.7849,
+   "assoc": 0.8839,
+   "nick": 0.6859,
+   "MRR": 0.4082,
+   "H@10": 0.6256,
+   "diff": [
+    -0.0008,
+    -0.0035,
+    0.0018
+   ]
+  },
+  "safety": {
+   "meaning": 0.7872,
+   "assoc": 0.8847,
+   "nick": 0.6896,
+   "MRR": 0.4099,
+   "H@10": 0.6273,
+   "diff": [
+    0.0015,
+    -0.0007,
+    0.0038
+   ]
+  },
+  "culture": {
+   "meaning": 0.7865,
+   "assoc": 0.8853,
+   "nick": 0.6877,
+   "MRR": 0.4084,
+   "H@10": 0.6286,
+   "diff": [
+    0.0008,
+    0.0,
+    0.0017
+   ]
+  },
+  "w_lead": {
+   "meaning": 0.7797,
+   "assoc": 0.878,
+   "nick": 0.6815,
+   "MRR": 0.3906,
+   "H@10": 0.6027,
+   "diff": [
+    -0.0059,
+    -0.0084,
+    -0.0035
+   ]
+  },
+  "w_history": {
+   "meaning": 0.7841,
+   "assoc": 0.8833,
+   "nick": 0.6848,
+   "MRR": 0.4027,
+   "H@10": 0.6182,
+   "diff": [
+    -0.0016,
+    -0.0038,
+    0.0004
+   ]
+  },
+  "w_culture": {
+   "meaning": 0.7834,
+   "assoc": 0.8813,
+   "nick": 0.6856,
+   "MRR": 0.3971,
+   "H@10": 0.6208,
+   "diff": [
+    -0.0022,
+    -0.0041,
+    -0.0004
+   ]
+  },
+  "w_economy": {
+   "meaning": 0.783,
+   "assoc": 0.8817,
+   "nick": 0.6842,
+   "MRR": 0.3939,
+   "H@10": 0.6144,
+   "diff": [
+    -0.0027,
+    -0.0047,
+    -0.0008
+   ]
+  },
+  "w_climate": {
+   "meaning": 0.7866,
+   "assoc": 0.8836,
+   "nick": 0.6897,
+   "MRR": 0.4118,
+   "H@10": 0.6204,
+   "diff": [
+    0.001,
+    -0.001,
+    0.0029
+   ]
+  },
+  "w_traffic": {
+   "meaning": 0.7857,
+   "assoc": 0.8838,
+   "nick": 0.6875,
+   "MRR": 0.4047,
+   "H@10": 0.6256,
+   "diff": [
+    0.0,
+    -0.0012,
+    0.0013
+   ]
+  }
+ },
+ "num_alone": {
+  "age (country)": {
+   "meaning": 0.4954,
+   "assoc": 0.4899,
+   "nick": 0.5008,
+   "MRR": 0.0042,
+   "H@10": 0.0052
+  },
+  "culture (country)": {
+   "meaning": 0.5378,
+   "assoc": 0.5571,
+   "nick": 0.5185,
+   "MRR": 0.012,
+   "H@10": 0.0225
+  },
+  "traffic (country road deaths)": {
+   "meaning": 0.4922,
+   "assoc": 0.492,
+   "nick": 0.4925,
+   "MRR": 0.0049,
+   "H@10": 0.0078
+  },
+  "economy/safety (country)": {
+   "meaning": 0.5194,
+   "assoc": 0.5347,
+   "nick": 0.5041,
+   "MRR": 0.0085,
+   "H@10": 0.0125
+  },
+  "climate (city)": {
+   "meaning": 0.5663,
+   "assoc": 0.5852,
+   "nick": 0.5473,
+   "MRR": 0.0115,
+   "H@10": 0.0195
+  },
+  "size/altitude/latitude/capital (city)": {
+   "meaning": 0.5658,
+   "assoc": 0.5734,
+   "nick": 0.5582,
+   "MRR": 0.0146,
+   "H@10": 0.0277
+  },
+  "all numeric": {
+   "meaning": 0.6032,
+   "assoc": 0.643,
+   "nick": 0.5634,
+   "MRR": 0.0341,
+   "H@10": 0.0644
+  }
+ },
+ "num_add": {
+  "your text + age (country)": {
+   "meaning": 0.7514,
+   "assoc": 0.8447,
+   "nick": 0.6581,
+   "MRR": 0.285,
+   "H@10": 0.476,
+   "diff": [
+    -0.001,
+    -0.0022,
+    0.0002
+   ]
+  },
+  "your text + culture (country)": {
+   "meaning": 0.7524,
+   "assoc": 0.8454,
+   "nick": 0.6595,
+   "MRR": 0.2827,
+   "H@10": 0.4799,
+   "diff": [
+    0.0,
+    -0.0013,
+    0.0014
+   ]
+  },
+  "your text + traffic (country road deaths)": {
+   "meaning": 0.7518,
+   "assoc": 0.8465,
+   "nick": 0.6572,
+   "MRR": 0.2868,
+   "H@10": 0.4782,
+   "diff": [
+    -0.0006,
+    -0.002,
+    0.0009
+   ]
+  },
+  "your text + economy/safety (country)": {
+   "meaning": 0.7529,
+   "assoc": 0.8481,
+   "nick": 0.6577,
+   "MRR": 0.2856,
+   "H@10": 0.4812,
+   "diff": [
+    0.0005,
+    -0.001,
+    0.0019
+   ]
+  },
+  "your text + climate (city)": {
+   "meaning": 0.7535,
+   "assoc": 0.8444,
+   "nick": 0.6625,
+   "MRR": 0.2897,
+   "H@10": 0.4851,
+   "diff": [
+    0.001,
+    -0.0006,
+    0.0027
+   ]
+  },
+  "your text + size/altitude/latitude/capital (city)": {
+   "meaning": 0.7545,
+   "assoc": 0.8474,
+   "nick": 0.6616,
+   "MRR": 0.297,
+   "H@10": 0.4942,
+   "diff": [
+    0.0021,
+    0.0007,
+    0.0034
+   ]
+  },
+  "your text + all numeric": {
+   "meaning": 0.7556,
+   "assoc": 0.8488,
+   "nick": 0.6624,
+   "MRR": 0.2919,
+   "H@10": 0.4903,
+   "diff": [
+    0.0032,
+    0.0018,
+    0.0046
+   ]
+  }
+ },
+ "acs": {
+  "your text": {
+   "meaning": 0.7492,
+   "assoc": 0.849,
+   "nick": 0.6494
+  },
+  "your text + census age": {
+   "meaning": 0.7495,
+   "assoc": 0.8504,
+   "nick": 0.6486,
+   "diff": [
+    0.0003,
+    -0.0037,
+    0.0037
+   ]
+  },
+  "your text + census culture": {
+   "meaning": 0.7533,
+   "assoc": 0.8549,
+   "nick": 0.6517,
+   "diff": [
+    0.0041,
+    -0.0009,
+    0.0097
+   ]
+  },
+  "your text + census traffic": {
+   "meaning": 0.7543,
+   "assoc": 0.8574,
+   "nick": 0.6512,
+   "diff": [
+    0.0051,
+    -0.0003,
+    0.0104
+   ]
+  },
+  "your text + census economy": {
+   "meaning": 0.7497,
+   "assoc": 0.8491,
+   "nick": 0.6502,
+   "diff": [
+    0.0005,
+    -0.0022,
+    0.0029
+   ]
+  },
+  "your text + census all": {
+   "meaning": 0.7551,
+   "assoc": 0.8584,
+   "nick": 0.6518,
+   "diff": [
+    0.0059,
+    0.0015,
+    0.0101
+   ]
+  },
+  "your text + SHUFFLED census (control)": {
+   "meaning": 0.747,
+   "sd": 0.0021
+  },
+  "all text": {
+   "meaning": 0.7748,
+   "assoc": 0.8864,
+   "nick": 0.6633
+  },
+  "all text + census age": {
+   "meaning": 0.7733,
+   "assoc": 0.8846,
+   "nick": 0.662,
+   "diff": [
+    -0.0015,
+    -0.0048,
+    0.0013
+   ]
+  },
+  "all text + census culture": {
+   "meaning": 0.777,
+   "assoc": 0.8882,
+   "nick": 0.6657,
+   "diff": [
+    0.0022,
+    -0.0021,
+    0.0064
+   ]
+  },
+  "all text + census traffic": {
+   "meaning": 0.7766,
+   "assoc": 0.8887,
+   "nick": 0.6644,
+   "diff": [
+    0.0017,
+    -0.0024,
+    0.0056
+   ]
+  },
+  "all text + census economy": {
+   "meaning": 0.7758,
+   "assoc": 0.8876,
+   "nick": 0.664,
+   "diff": [
+    0.001,
+    -0.0018,
+    0.0038
+   ]
+  },
+  "all text + census all": {
+   "meaning": 0.7781,
+   "assoc": 0.8912,
+   "nick": 0.665,
+   "diff": [
+    0.0033,
+    0.0,
+    0.0064
+   ]
+  },
+  "all text + SHUFFLED census (control)": {
+   "meaning": 0.7719,
+   "sd": 0.0019
+  }
+ },
+ "acs_alone": {
+  "age": {
+   "meaning": 0.5267,
+   "assoc": 0.5372,
+   "nick": 0.5162
+  },
+  "culture": {
+   "meaning": 0.5398,
+   "assoc": 0.5512,
+   "nick": 0.5283
+  },
+  "traffic": {
+   "meaning": 0.5288,
+   "assoc": 0.5295,
+   "nick": 0.5282
+  },
+  "economy": {
+   "meaning": 0.5276,
+   "assoc": 0.5245,
+   "nick": 0.5307
+  },
+  "all": {
+   "meaning": 0.5638,
+   "assoc": 0.5821,
+   "nick": 0.5455
+  }
+ },
+ "volume": {
+  "30 words: wordfit": {
+   "meaning": 0.5924,
+   "assoc": 0.6346,
+   "nick": 0.5501,
+   "MRR": 0.0732,
+   "H@10": 0.1396
+  },
+  "30 words: average": {
+   "meaning": 0.6082,
+   "assoc": 0.651,
+   "nick": 0.5654,
+   "MRR": 0.078,
+   "H@10": 0.1474
+  },
+  "100 words: wordfit": {
+   "meaning": 0.6682,
+   "assoc": 0.7287,
+   "nick": 0.6076,
+   "MRR": 0.156,
+   "H@10": 0.291
+  },
+  "100 words: average": {
+   "meaning": 0.6787,
+   "assoc": 0.738,
+   "nick": 0.6195,
+   "MRR": 0.1516,
+   "H@10": 0.2996
+  },
+  "300 words: wordfit": {
+   "meaning": 0.7149,
+   "assoc": 0.7954,
+   "nick": 0.6343,
+   "MRR": 0.2456,
+   "H@10": 0.4306
+  },
+  "300 words: average": {
+   "meaning": 0.7173,
+   "assoc": 0.7935,
+   "nick": 0.6411,
+   "MRR": 0.2194,
+   "H@10": 0.3934
+  },
+  "1000 words: wordfit": {
+   "meaning": 0.7454,
+   "assoc": 0.8357,
+   "nick": 0.6551,
+   "MRR": 0.2806,
+   "H@10": 0.4725
+  },
+  "1000 words: average": {
+   "meaning": 0.7414,
+   "assoc": 0.8246,
+   "nick": 0.6581,
+   "MRR": 0.238,
+   "H@10": 0.4228
+  },
+  "3000 words: wordfit": {
+   "meaning": 0.752,
+   "assoc": 0.8455,
+   "nick": 0.6584,
+   "MRR": 0.2863,
+   "H@10": 0.4795
+  },
+  "3000 words: average": {
+   "meaning": 0.7434,
+   "assoc": 0.8276,
+   "nick": 0.6592,
+   "MRR": 0.2402,
+   "H@10": 0.422
+  }
+ }
+}
