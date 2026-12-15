@@ -1,0 +1,47 @@
+== w2v: clean targets 2313, benchmark words 1879
+raw name            meaning=0.753 assoc=0.858 nick=0.648 MRR=1.000 H@1=1.000 H@10=1.000
+ppmi pool           meaning=0.768 assoc=0.866 nick=0.671 MRR=0.357 H@1=0.253 H@10=0.565
+wordfit lam3        meaning=0.783 assoc=0.878 nick=0.688 MRR=0.406 H@1=0.301 H@10=0.617
+wordfit lam1        meaning=0.786 assoc=0.884 nick=0.687 MRR=0.417 H@1=0.309 H@10=0.633
+wordfit lam.3       meaning=0.785 assoc=0.886 nick=0.684 MRR=0.415 H@1=0.306 H@10=0.630
+wordfit lam.1       meaning=0.784 assoc=0.886 nick=0.682 MRR=0.408 H@1=0.297 H@10=0.620
+ridge               meaning=0.724 assoc=0.814 nick=0.634 MRR=0.237 H@1=0.127 H@10=0.484
+wordfit+raw .5      meaning=0.793 assoc=0.895 nick=0.691 MRR=0.999 H@1=0.998 H@10=1.000
+== glove: clean targets 2046, benchmark words 1829
+raw name            meaning=0.737 assoc=0.859 nick=0.615 MRR=1.000 H@1=1.000 H@10=1.000
+ppmi pool           meaning=0.753 assoc=0.863 nick=0.644 MRR=0.334 H@1=0.234 H@10=0.535
+wordfit lam3        meaning=0.765 assoc=0.869 nick=0.661 MRR=0.391 H@1=0.300 H@10=0.567
+wordfit lam1        meaning=0.774 assoc=0.878 nick=0.670 MRR=0.414 H@1=0.325 H@10=0.587
+wordfit lam.3       meaning=0.780 assoc=0.884 nick=0.676 MRR=0.431 H@1=0.345 H@10=0.603
+wordfit lam.1       meaning=0.782 assoc=0.885 nick=0.680 MRR=0.439 H@1=0.353 H@10=0.611
+ridge               meaning=0.699 assoc=0.799 nick=0.600 MRR=0.222 H@1=0.116 H@10=0.447
+wordfit+raw .5      meaning=0.787 assoc=0.895 nick=0.678 MRR=0.998 H@1=0.997 H@10=1.000
+Traceback (most recent call last):
+  File "/home/prakyathpnayak/Documents/programming/job_stuff/citySemantics/src/sweep_spaces.py", line 5, in <module>
+    D = Data(sp, "geo"); print(f"== {sp}: clean targets {D.clean.sum()}, benchmark words {sum(len(w) for g in D.gold.values() for w in g.values())}", flush=True)
+        ^^^^^^^^^^^^^^^
+  File "/home/prakyathpnayak/Documents/programming/job_stuff/citySemantics/src/lib.py", line 31, in __init__
+    z = np.load(f"data/processed/{space}.npz")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/prakyathpnayak/Documents/programming/job_stuff/citySemantics/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 454, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data/processed/numberbatch.npz'
+== mpnet: clean targets 2313, benchmark words 1879
+raw name            meaning=0.676 assoc=0.758 nick=0.594 MRR=1.000 H@1=1.000 H@10=1.000
+ppmi pool           meaning=0.736 assoc=0.818 nick=0.654 MRR=0.104 H@1=0.064 H@10=0.178
+wordfit lam3        meaning=0.768 assoc=0.851 nick=0.686 MRR=0.130 H@1=0.080 H@10=0.218
+wordfit lam1        meaning=0.770 assoc=0.855 nick=0.686 MRR=0.135 H@1=0.084 H@10=0.227
+wordfit lam.3       meaning=0.772 assoc=0.858 nick=0.685 MRR=0.134 H@1=0.084 H@10=0.228
+wordfit lam.1       meaning=0.772 assoc=0.860 nick=0.685 MRR=0.131 H@1=0.081 H@10=0.221
+ridge               meaning=0.635 assoc=0.707 nick=0.563 MRR=0.071 H@1=0.027 H@10=0.154
+wordfit+raw .5      meaning=0.771 assoc=0.860 nick=0.681 MRR=0.998 H@1=0.997 H@10=1.000
+== numberbatch: clean targets 1426, benchmark words 1850
+raw name            meaning=0.791 assoc=0.889 nick=0.692 MRR=1.000 H@1=1.000 H@10=1.000
+ppmi pool           meaning=0.809 assoc=0.894 nick=0.725 MRR=0.484 H@1=0.356 H@10=0.733
+wordfit lam3        meaning=0.811 assoc=0.895 nick=0.728 MRR=0.555 H@1=0.438 H@10=0.780
+wordfit lam1        meaning=0.814 assoc=0.900 nick=0.729 MRR=0.575 H@1=0.460 H@10=0.794
+wordfit lam.3       meaning=0.816 assoc=0.903 nick=0.728 MRR=0.580 H@1=0.461 H@10=0.802
+wordfit lam.1       meaning=0.816 assoc=0.905 nick=0.727 MRR=0.576 H@1=0.455 H@10=0.802
+ridge               meaning=0.761 assoc=0.841 nick=0.680 MRR=0.308 H@1=0.177 H@10=0.600
+wordfit+raw .5      meaning=0.829 assoc=0.916 nick=0.741 MRR=0.988 H@1=0.982 H@10=0.999
