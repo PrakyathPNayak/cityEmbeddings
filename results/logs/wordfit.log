@@ -1,0 +1,15 @@
+wordfit ppmi lam1000.0            meaning=0.771 assoc=0.859 nick=0.682 MRR=0.364 H@1=0.258 H@10=0.576
+wordfit ppmi lam3                 meaning=0.783 assoc=0.878 nick=0.688 MRR=0.406 H@1=0.301 H@10=0.617
+wordfit ppmi lam1                 meaning=0.786 assoc=0.884 nick=0.687 MRR=0.417 H@1=0.309 H@10=0.633
+wordfit ppmi lam0.3               meaning=0.785 assoc=0.886 nick=0.684 MRR=0.415 H@1=0.306 H@10=0.630
+wordfit ppmi lam0.1               meaning=0.784 assoc=0.886 nick=0.682 MRR=0.408 H@1=0.297 H@10=0.620
+wordfit ppmi lam0.03              meaning=0.782 assoc=0.884 nick=0.681 MRR=0.405 H@1=0.293 H@10=0.618
+wordfit ppmi+c.2 lam1000.0        meaning=0.761 assoc=0.844 nick=0.677 MRR=0.332 H@1=0.229 H@10=0.536
+wordfit ppmi+c.2 lam3             meaning=0.772 assoc=0.862 nick=0.682 MRR=0.359 H@1=0.256 H@10=0.570
+wordfit ppmi+c.2 lam1             meaning=0.775 assoc=0.869 nick=0.681 MRR=0.362 H@1=0.258 H@10=0.566
+wordfit ppmi+c.2 lam0.3           meaning=0.775 assoc=0.871 nick=0.678 MRR=0.351 H@1=0.249 H@10=0.553
+wordfit ppmi+c.2 lam0.1           meaning=0.773 assoc=0.870 nick=0.675 MRR=0.342 H@1=0.242 H@10=0.541
+wordfit ppmi+c.2 lam0.03          meaning=0.770 assoc=0.868 nick=0.673 MRR=0.339 H@1=0.240 H@10=0.533
+wordfit ppmi lam.3 sharpen2       meaning=0.780 assoc=0.881 nick=0.679 MRR=0.406 H@1=0.296 H@10=0.621
+wordfit ppmi lam.3 sharpen4       meaning=0.772 assoc=0.874 nick=0.670 MRR=0.390 H@1=0.280 H@10=0.604
+wordfit ppmi lam.3 sharpen8       meaning=0.758 assoc=0.861 nick=0.654 MRR=0.346 H@1=0.236 H@10=0.571
