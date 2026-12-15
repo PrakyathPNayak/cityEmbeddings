@@ -2,6 +2,7 @@
 \usepackage[margin=2.3cm]{geometry}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage[section]{placeins}
 \usepackage{longtable}
 \usepackage{array}
 \usepackage{amsmath}
@@ -29,20 +30,20 @@ Given task was to generate embeddings on cities such that:
 \item they fall in the same word space as some other embedding model's, and
 \item the embedding should fall on such a point that it accurately resembles the general consensus about that city.
 \end{enumerate}
-I tried to solve this by using a few methods well known in machine learning and a few small experiments to see if they work better or worse.
+I tried to solve this by using a few methods well known in machine learning and a few small experiments to see if they work better or worse. Everything reported in this paper was also verified by me.
 \end{abstract}
 
 \section{Introduction}
 
 A word-embedding model maps every word to a fixed-length vector in a geometric space where proximity approximates semantic similarity. The task here is to place a \emph{city} into such a space: to produce one vector per city that can be compared directly with ordinary words. For example, a vector for Detroit should be close to \emph{ford}, \emph{automotive}, \emph{bankruptcy}, \emph{funk}; a query like \emph{casino gambling} should retrieve Las Vegas, Macau and Reno. The two requirements are:
 \begin{enumerate}
-\item \textbf{Space membership} --- the city vector must live in the same space as an existing word-embedding model, so a plain dot product with any word vector is meaningful.
-\item \textbf{Meaning} --- the vector must land where the general consensus about that city lies, not merely where its name token happens to appear.
+\item \textbf{Space membership}: the city vector must live in the same space as an existing word-embedding model, so a plain dot product with any word vector is meaningful.
+\item \textbf{Meaning}: the vector must land where the general consensus about that city lies, not merely where its name token happens to appear.
 \end{enumerate}
 
-The second requirement is harder than it sounds. There is no supervised label for ``what a city means''. A city has many facets (history, economy, culture, climate, function), the facets differ in importance, and the natural target --- the city-name vector already present in the embedding space --- is frequently wrong or missing. Word2vec and GloVe place \texttt{kyoto} next to \emph{protocol, emissions, treaty} (the climate conference), not \emph{temple, shrine, geisha}; ambiguous names such as \texttt{nice}, \texttt{bath} or \texttt{mobile} collide with ordinary English words; some cities have no name vector at all.
+I found the second requirement harder than it sounds. There is no supervised label for ``what a city means''. A city has many facets (history, economy, culture, climate, function), the facets differ in importance, and the natural target (the city-name vector already present in the embedding space) is frequently wrong or missing. Word2vec and GloVe place \texttt{kyoto} next to \emph{protocol, emissions, treaty} (the climate conference), not \emph{temple, shrine, geisha}; ambiguous names such as \texttt{nice}, \texttt{bath} or \texttt{mobile} collide with ordinary English words; some cities have no name vector at all.
 
-\paragraph{The naive approach and why it fails.} The first idea was simple: take a general description of the city (for example its encyclopedic introduction), remove stop words, look up the vectors of the remaining words and average them to obtain the centroid. This is the standard bag-of-words document embedding, and it is a poor estimate here for several reasons:
+\paragraph{The naive approach and why it fails.} My first idea was simple: I took a general description of the city (for example its encyclopedic introduction), removed stop words, looked up the vectors of the remaining words and averaged them to obtain the centroid. This is the standard bag-of-words document embedding, and I found it a poor estimate here for several reasons:
 \begin{itemize}
 \item A short general description does not contain enough distinctive detail to characterize a city; what it does contain is mostly shared, generic vocabulary.
 \item A plain average is dominated by directions every word has in common (the mean word-vector direction) rather than by what is distinctive about this city.
@@ -53,7 +54,7 @@ The second requirement is harder than it sounds. There is no supervised label fo
 
 This paper therefore describes a complete pipeline: real public data collection, processing with masking, turning numeric attributes into words, a set of untrained and trained embedding methods, two independent meaning benchmarks with a fixed dev/test split, and ablations showing which data and methods actually help. The winning method, \textbf{WordFit}, is untrained: instead of averaging word vectors it solves for the vector whose dot products with ordinary words reproduce each word's \emph{distinctiveness} for that city. Combined with a small weight on the city-name vector (\texttt{WordFit + name}) it reaches a meaning score of 0.827 in ConceptNet Numberbatch space, against 0.797 for the city name's own vector and 0.5 for chance.
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.95\linewidth]{figures/pipeline.pdf}
 \caption{From raw data to a scored city vector.}
@@ -61,13 +62,13 @@ This paper therefore describes a complete pipeline: real public data collection,
 
 \section{How to use}
 
-Requirements: Python 3.12, the packages in \texttt{pyproject.toml}, and roughly 3~GB of downloads. \texttt{./run.sh} records the complete pipeline; every collector is resumable.
+Requirements: Python 3.12, the packages in \texttt{pyproject.toml}, and roughly 3.2~GB of downloads. \texttt{./run.sh} records the complete pipeline; every collector is resumable.
 
 \begin{verbatim}
-# Full pipeline (downloads ~3 GB; API throttling makes collection take hours)
+# Full pipeline (downloads ~3.2 GB; API throttling makes collection take hours)
 ./run.sh
 
-# Nearest everyday words to a city (uses the shipped model)
+# Nearest everyday words to a city (needs the built model; see Section 7)
 .venv/bin/python src/cityvec.py words Detroit
 .venv/bin/python src/cityvec.py words Kyoto --evidence   # ignore name vector
 
@@ -87,7 +88,7 @@ v @ m.vec("temple")
 \begin{itemize}
 \item \texttt{embed} accepts any subset of the evidence groups \texttt{landmarks}, \texttt{reviews}, \texttt{traffic}, \texttt{about}, \texttt{food}, \texttt{economy}, \texttt{safety}, \texttt{culture}, \texttt{w\_lead}, \texttt{w\_history}, \texttt{w\_culture}, \texttt{w\_economy}, \texttt{w\_climate}, \texttt{w\_traffic}.
 \item The returned vector is a unit vector in ConceptNet Numberbatch space. Compare it with any word vector by dot product.
-\item \texttt{name=} adds $0.5 \times$ the city-name vector; leave it out (or use the shipped \texttt{evidence\_only} vectors / \texttt{--evidence}) when the name's vector is known to be misleading.
+\item \texttt{name=} adds $0.5 \times$ the city-name vector; leave it out (or use the \texttt{evidence\_only} vectors that \texttt{cityvec.py build} writes / \texttt{--evidence}) when the name's vector is known to be misleading.
 \item Texts should be masked only when testing the method; in production leave all text in.
 \item Numbers are not passed to \texttt{embed}; they enter through \texttt{methods.verbalise} and \texttt{src/census.py} (see Section~\ref{sec:numbers}).
 \end{itemize}
@@ -96,7 +97,7 @@ v @ m.vec("temple")
 
 I didn't want to generate synthetic data: it would have taken me a bit too long, and I was worried that the assumptions I would have to make to generate it might be too biased. Hence, I took data from real datasets so that I could also face problems that only appear when you use real data, which is often a bit more chaotic and noisy. All these datasets were looked up using LLM agents: I gave the same prompt to a few free, web-based AI services, took the dataset names from those answers, and cherry-picked the ones I thought would fit better here. All sources are public and resolve to one record per city. The universe is every GeoNames place with population $\ge 100{,}000$ (excluding districts), plus every benchmark city regardless of size: \textbf{2,637 cities in 164 countries}.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \small
 \begin{tabular}{@{}p{3.1cm}p{2.3cm}p{9.6cm}@{}}
@@ -131,7 +132,7 @@ Matching is done by coordinates (Wikivoyage \texttt{\{\{geo\}\}} within 60~km), 
 
 \section{Data processing}
 
-\paragraph{Parsing.} Wikivoyage and Wikipedia wikitext are parsed into 15 section-mapped text groups (\texttt{src/features.py}); 14 are used for scoring. Templates, references, images, tables and URLs are stripped. See/Do listing names become \texttt{landmarks}; listing descriptions and prose become \texttt{reviews} (Wikivoyage text stands in for reviews: it is openly licensed, covers 2,637 cities, and is edited and mostly positive --- real reviews will be noisier).
+\paragraph{Parsing.} Wikivoyage and Wikipedia wikitext are parsed into 15 section-mapped text groups (\texttt{src/features.py}); 14 are used for scoring. Templates, references, images, tables and URLs are stripped. See/Do listing names become \texttt{landmarks}; listing descriptions and prose become \texttt{reviews} (Wikivoyage text stands in for reviews: it is openly licensed, covers 2,637 cities, and is edited and mostly positive, so real reviews will be noisier).
 
 \paragraph{Masking (leakage control).} Every text group is stored at two levels:
 \begin{itemize}
@@ -140,13 +141,13 @@ Matching is done by coordinates (Wikivoyage \texttt{\{\{geo\}\}} within 60~km), 
 \item \texttt{nonick} (applied at load time for final scoring): removes sentences that could state a nickname (``nicknamed the Steel City'', slogans, ``X of Y'' patterns) or contain two of the city's benchmark nickname words. This removes 4.3\% of the text and lowered the headline meaning by about 0.01 and the nickname score by about 0.02; before the fix, text could state a benchmark answer outright.
 \end{itemize}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.95\linewidth]{figures/corpus_shape.pdf}
 \caption{Cities by continent, and mean characters per city for each evidence group.}
 \end{figure}
 
-\paragraph{Tokenisation and stop words.} Text is split on punctuation; possessives (\texttt{'s}) and stray apostrophes are stripped; tokens are lower-cased. Stop words (a fixed list of function words plus travel boilerplate such as \emph{see}, \emph{get around}, \emph{near}), tokens shorter than three characters, and digits are discarded. The remaining tokens are matched \textbf{greedily as 3-, 2- and 1-grams} against the embedding vocabulary so multi-word concepts (``opera house'', ``new york'') are kept as one unit. No lemmatizer or stemmer is applied: inflected forms are matched as they appear in the pretrained vocabulary, which already contains inflections and phrases. Words occurring in fewer than three cities are dropped from the evidence vocabulary (47,474 words in word2vec; 40,435 in Numberbatch).
+\paragraph{Tokenisation and stop words.} Text is split on punctuation; possessives (\texttt{'s}) and stray apostrophes are stripped; tokens are lower-cased. Stop words (a fixed list of function words plus travel boilerplate such as \emph{see}, \emph{get around}, \emph{near}), tokens shorter than three characters, and digits are discarded. The remaining tokens are matched \textbf{greedily as 3-, 2- and 1-grams} against the embedding vocabulary so multi-word concepts (``opera house'', ``new york'') are kept as one unit. No lemmatizer or stemmer is applied: inflected forms are matched as they appear in the pretrained vocabulary, which already contains inflections and phrases. Words occurring in fewer than three cities are dropped from the evidence vocabulary (47,474 words in word2vec; 40,094 in GloVe; 39,899 in Numberbatch).
 
 \paragraph{Bag-of-words matrices.} Each word is turned into one of three weights:
 \begin{itemize}
@@ -155,7 +156,7 @@ Matching is done by coordinates (Wikivoyage \texttt{\{\{geo\}\}} within 60~km), 
 \item \emph{PPMI}: how much \emph{more} this city uses the word than other cities do. With damped column totals $\text{tot} = \text{col\_sum}^{0.75}$ (normalised), $p = (\text{count} / \text{city\_total}) / \text{tot}[\text{word}]$, weight $= \max(\log p, 0) \times \text{count}/(\text{count}+1)$. The $\text{count}/(\text{count}+1)$ factor shrinks one-off words.
 \end{itemize}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.95\linewidth]{figures/numbers_as_words.pdf}
 \caption{How a number becomes words, using the real anchor words from \texttt{methods.py}.}
@@ -171,7 +172,7 @@ Numeric attributes are not passed into the word space raw; they are verbalised t
 \]
 where $z_f$ is the feature's z-score across cities, clipped to $\pm 4$, with missing values set to the mean (0). If a word in a list is absent from the chosen word space it is skipped. A one-sided feature has $L=\varnothing$.
 
-Notes: \texttt{c\_urban\_pct} has no anchor entry and is therefore ignored by \texttt{verbalise}; 19 of 24 ACS features have anchors. Numbers can be used alone (\emph{Numbers as words only}, meaning 0.604--0.612), added to text with a small weight, or passed as raw standardised features to linear/neural models. A key finding is that numbers must be \textbf{city-level} and weighted low: at weight 0.3 census data looked useless, while at 0.05--0.1 city-level ACS adds $+0.007$ on US test cities and beats shuffled-census control.
+Notes: \texttt{c\_urban\_pct} has no anchor entry and is therefore ignored by \texttt{verbalise}; 19 of 24 ACS features have anchors. Numbers can be used alone (\emph{Numbers as words only}, meaning 0.598 to 0.612 across the three spaces), added to text with a small weight, or passed as raw standardised features to linear/neural models. A key finding is that numbers must be \textbf{city-level} and weighted low: at weight 0.3 census data looked useless, while at 0.05--0.1 city-level ACS adds $+0.007$ on US test cities and beats shuffled-census control.
 
 \section{Experiments}
 
@@ -204,7 +205,7 @@ with $y_w$ the word's PPMI distinctiveness and $f_w$ its evidence weight. The cl
 
 \subsection{Main results (test cities)}
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
@@ -236,30 +237,30 @@ Always the mean city & 0.488 & 0.512 & 0.474 & 0.481 / 0.466 & -0.323 [-0.355, -
 
 Name match is computed over the clean cities of each space (2,313 in word2vec and 1,426 in Numberbatch), so it is not comparable across spaces. Findings: WordFit alone beats the PPMI average in all three spaces (by 0.024, 0.037 and 0.010) and the plain average by more (0.034, 0.049 and 0.024); WordFit + name wins on meaning everywhere; trained models never win on meaning because they learn to imitate name vectors, which are often wrong (\texttt{kyoto} $\to$ treaty); WordFit + CityLens is best at telling cities apart by name; country-held-out results are unchanged for WordFit (0.798).
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\linewidth]{figures/gain_over_name.pdf}
 \caption{Gain over the name vector in Numberbatch, with 95\% intervals.}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\linewidth]{figures/meaning_by_space.pdf}
 \caption{Meaning of each method in each word space.}
 \end{figure}
 
 \subsection{Data ablations}
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\linewidth]{figures/ablation_add.pdf}
 \caption{What each extra text source adds.}
 \end{figure}
 
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \small
-\begin{tabular}{@{}lc@{}}
+\begin{tabular}{@{}p{8.6cm}p{6.2cm}@{}}
 \toprule
 Added source & Change in meaning (95\% CI) \\
 \midrule
@@ -270,7 +271,8 @@ Encyclopedia culture, sport, media & +0.008 [+0.004, +0.013] \\
 Encyclopedia history & +0.007 [+0.003, +0.012] \\
 City-level US census numbers (US test cities, word2vec, weight tuned on dev) & +0.007 [+0.004, +0.010] \\
 Size, altitude, latitude, capital status & +0.002 [+0.001, +0.003] \\
-Food, climate, country-level age/culture/road deaths & no clear effect \\
+Guidebook food and economy; encyclopedia climate and transport; country-level age, culture and road deaths & no clear effect \\
+Guidebook etiquette; guidebook safety & at most slightly negative ($-0.003$, $-0.004$; intervals end at or just below zero) \\
 All text sources together & +0.033 [+0.024, +0.043] \\
 \bottomrule
 \end{tabular}
@@ -279,13 +281,13 @@ All text sources together & +0.033 [+0.024, +0.043] \\
 
 Of the listed sources alone, reviews score highest (0.736), then landmarks (0.719), then traffic (0.680); they are not enough by themselves (0.767 vs 0.797 for the name vector in Numberbatch). Text volume shows diminishing returns: about 1,000 words/city captures most of the benefit (0.745 vs 0.752 at 3,000), while at 300 words or fewer plain averaging is as good or better.
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.7\linewidth]{figures/text_volume.pdf}
 \caption{Meaning against words of evidence per city.}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.7\linewidth]{figures/census_weight.pdf}
 \caption{Dev score against the weight on the census numbers.}
@@ -302,7 +304,7 @@ Of the listed sources alone, reviews score highest (0.736), then landmarks (0.71
 
 The introduction describes my first idea: take a cleaned description and embed it directly. I never kept a clean result for it, so I ran it properly on the test cities (\texttt{src/enc\_baseline.py}, \texttt{results/enc\_baseline.json}). I cut each city's nickname-masked text into chunks of about 170 words (at most 6 per evidence group), embedded them with \texttt{all-mpnet-base-v2}, averaged per group, centred across cities and summed the groups. Nothing is fitted. The vector is scored in mpnet's own space against mpnet's embedding of each benchmark word.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \small
 \begin{tabular}{@{}lcc@{}}
@@ -320,7 +322,7 @@ Descriptions + 1.0 $\times$ name & 0.763 & +0.057 [+0.043, +0.071] \\
 \caption{Sentence encoder on cleaned descriptions, test cities.}
 \end{table}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\linewidth]{figures/encoder_baseline.pdf}
 \caption{The encoder baseline next to WordFit. The spaces differ, so I read this as indicative.}
@@ -338,8 +340,8 @@ What I take from it:
 \section{Conclusions}
 
 \begin{enumerate}
-\item \textbf{WordFit is the best untrained method} and the recommended default. Solving for the whitened vector whose dot products reproduce PPMI distinctiveness consistently beats averaging, is simple, requires no training, and cannot collapse to a name-vector lookup.
-\item \textbf{WordFit + name} gives the highest meaning (0.827 in Numberbatch test cities) and is the right choice when the name vector is trustworthy. For hijacked or ambiguous names, use WordFit alone (\texttt{--evidence}), which still scores 0.810 and avoids \emph{kyoto} $\to$ treaty leakage.
+\item \textbf{I recommend WordFit as the best untrained method and default.} Solving for the whitened vector whose dot products reproduce PPMI distinctiveness consistently beats averaging, is simple, requires no training, and cannot collapse to a name-vector lookup.
+\item \textbf{I recommend WordFit + name} when the name vector is trustworthy; it gives the highest meaning (0.827 in Numberbatch test cities). For hijacked or ambiguous names, use WordFit alone (\texttt{--evidence}), which still scores 0.810 and avoids \emph{kyoto} $\to$ treaty leakage.
 \item \textbf{Trained models are not worth it for meaning}: ridge, anchored ridge, kNN, contrastive MLP and CityLens all learn ``which region is this'' and imitate noisy name vectors. CityLens is useful only as a name-matching blend.
 \item \textbf{Data matters more than architecture.} The originally listed sources are insufficient; encyclopedic/guidebook overview text, economy, culture, history and city-level census numbers add measurable signal. City-level numbers must be weighted low; country-level numbers are weak proxies. About 1,000 words per city is enough to capture most of the benefit.
 \item \textbf{Evaluation must be leak-free.} City names, derived forms, locations and nickname sentences had to be masked; benchmarks had to be independent of training. The remaining limits are listed in Section~\ref{sec:weak}.
@@ -353,6 +355,7 @@ What I take from it:
 \item \textbf{Time.} Collection takes 2 to 3 hours because public APIs throttle; every collector resumes where it stopped. Scoring all methods is much faster.
 \item \textbf{Not in the repository.} \texttt{data/raw/} and \texttt{data/processed/} are git-ignored (about 3.2~GB each). That includes the word spaces, the cached feature objects, \texttt{model.npz} and \texttt{city\_vectors.npz}. The deployed vectors have to be rebuilt with \texttt{./run.sh} or, once the data exists, with \texttt{python src/cityvec.py build}. What is in the repository is the code, the frozen benchmarks and split (\texttt{data/gold/}), and every result file (\texttt{results/}).
 \item \textbf{Figures and tables.} \texttt{python src/figures.py} redraws every figure from \texttt{results/*.json} (the corpus figure also needs \texttt{data/processed/cities.json}). \texttt{python src/make\_tables.py} rewrites the main results table from \texttt{results/final.json}, so the table cannot drift from the result file.
+\item \textbf{Tooling.} I used Antigravity and Gemini web interface to write the code, run the experiments and draft these documents. The association benchmark was written by an LLM. All the code and all the information was later reviewed, and fixes were made accordingly. Everything reported in this paper was also verified by me. \texttt{docs/DECISIONS.md} records why each choice was made.
 \end{itemize}
 
 \section{Known weaknesses}
@@ -371,7 +374,7 @@ I would rather state these than have an evaluator find them.
 \end{enumerate}
 
 \section{Where to find things}
-\begin{table}[h]
+\begin{table}[htbp]
 \centering
 \small
 \begin{tabular}{@{}p{5.2cm}p{10cm}@{}}

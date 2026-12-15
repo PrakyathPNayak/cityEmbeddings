@@ -9,18 +9,18 @@ Given task was to generate embeddings on cities such that:
 1. they fall in the same word space as some other embedding model's, and
 2. the embedding should fall on such a point that it accurately resembles the general consensus about that city.
 
-I tried to solve this by using a few methods well known in machine learning and a few small experiments to see if they work better or worse.
+I tried to solve this by using a few methods well known in machine learning and a few small experiments to see if they work better or worse. Everything reported in this paper was also verified by me.
 
 ## 1. Introduction
 
 A word-embedding model maps every word to a fixed-length vector in a geometric space where proximity approximates semantic similarity. The task here is to place a **city** into such a space: to produce one vector per city that can be compared directly with ordinary words. For example, a vector for Detroit should be close to *ford*, *automotive*, *bankruptcy*, *funk*; a query like *casino gambling* should retrieve Las Vegas, Macau and Reno. The two requirements are:
 
-1. **Space membership** — the city vector must live in the same space as an existing word embedding model so that a plain dot product with any word vector is meaningful.
-2. **Meaning** — the vector must land where the general consensus about that city lies, not merely where its name token happens to appear.
+1. **Space membership**: the city vector must live in the same space as an existing word embedding model so that a plain dot product with any word vector is meaningful.
+2. **Meaning**: the vector must land where the general consensus about that city lies, not merely where its name token happens to appear.
 
-The second requirement is harder than it sounds. There is no supervised label for "what a city means". A city has many facets (history, economy, culture, climate, function), the facets differ in importance, and the natural target — the city-name vector already present in the embedding space — is frequently wrong or missing. Word2vec and GloVe place `kyoto` next to *protocol, emissions, treaty* (the climate conference), not *temple, shrine, geisha*; ambiguous names such as `nice`, `bath` or `mobile` collide with ordinary English words; some cities have no name vector at all.
+I found the second requirement harder than it sounds. There is no supervised label for "what a city means". A city has many facets (history, economy, culture, climate, function), the facets differ in importance, and the natural target (the city-name vector already present in the embedding space) is frequently wrong or missing. Word2vec and GloVe place `kyoto` next to *protocol, emissions, treaty* (the climate conference), not *temple, shrine, geisha*; ambiguous names such as `nice`, `bath` or `mobile` collide with ordinary English words; some cities have no name vector at all.
 
-**The naive approach and why it fails.** The first idea was simple: take a general description of the city (for example its encyclopedic introduction), remove stop words, look up the vectors of the remaining words and average them to obtain the centroid. This is the standard bag-of-words document embedding, and it is a poor estimate here for several reasons:
+**The naive approach and why it fails.** My first idea was simple: I took a general description of the city (for example its encyclopedic introduction), removed stop words, looked up the vectors of the remaining words and averaged them to obtain the centroid. This is the standard bag-of-words document embedding, and I found it a poor estimate here for several reasons:
 
 - A short general description does not contain enough distinctive detail to characterize a city; what it does contain is mostly shared, generic vocabulary.
 - A plain average is dominated by directions every word has in common (the mean word-vector direction) rather than by what is distinctive about this city.
@@ -34,13 +34,13 @@ This paper therefore describes a complete pipeline: real public data collection,
 
 ## 2. How to use
 
-Requirements: Python 3.12, the packages in `pyproject.toml`, and ~3 GB of downloads. `./run.sh` records the complete pipeline; every collector is resumable.
+Requirements: Python 3.12, the packages in `pyproject.toml`, and ~3.2 GB of downloads. `./run.sh` records the complete pipeline; every collector is resumable.
 
 ```bash
-# Full pipeline (downloads ~3 GB; API throttling makes collection take hours)
+# Full pipeline (downloads ~3.2 GB; API throttling makes collection take hours)
 ./run.sh
 
-# Nearest everyday words to a city (uses the shipped model)
+# Nearest everyday words to a city (needs the built model; see Section 7)
 .venv/bin/python src/cityvec.py words Detroit
 .venv/bin/python src/cityvec.py words Kyoto --evidence   # ignore the name vector
 
@@ -59,9 +59,9 @@ v @ m.vec("temple")
 
 - `embed` accepts any subset of the evidence groups `landmarks`, `reviews`, `traffic`, `about`, `food`, `economy`, `safety`, `culture`, `w_lead`, `w_history`, `w_culture`, `w_economy`, `w_climate`, `w_traffic`.
 - The returned vector is a unit vector in ConceptNet Numberbatch space. Compare it with any word vector by dot product.
-- `name=` adds `0.5 ×` the city-name vector; leave it out (or use the shipped `evidence_only` vectors / `--evidence`) when the name's vector is known to be misleading.
+- `name=` adds `0.5 ×` the city-name vector; leave it out (or use the `evidence_only` vectors that `cityvec.py build` writes / `--evidence`) when the name's vector is known to be misleading.
 - Texts should be masked only when testing the method; in production leave all text in.
-- Numbers are not passed to `embed`; they enter through `methods.verbalise` and `src/census.py` (see Section 5.3).
+- Numbers are not passed to `embed`; they enter through `methods.verbalise` and `src/census.py` (see Section 4.1).
 
 ## 3. Data collection
 
@@ -92,7 +92,7 @@ Matching is done by coordinates (Wikivoyage `{{geo}}` within 60 km), state or Ge
 
 ## 4. Data processing
 
-**Parsing.** Wikivoyage and Wikipedia wikitext are parsed into 15 section-mapped text groups (`src/features.py`); 14 are used for scoring. Templates, references, images, tables and URLs are stripped. See/Do listing names become `landmarks`; listing descriptions and prose become `reviews` (Wikivoyage text stands in for reviews: it is openly licensed, covers 2,637 cities, and is edited and mostly positive — real reviews will be noisier).
+**Parsing.** Wikivoyage and Wikipedia wikitext are parsed into 15 section-mapped text groups (`src/features.py`); 14 are used for scoring. Templates, references, images, tables and URLs are stripped. See/Do listing names become `landmarks`; listing descriptions and prose become `reviews` (Wikivoyage text stands in for reviews: it is openly licensed, covers 2,637 cities, and is edited and mostly positive, so real reviews will be noisier).
 
 **Masking (leakage control).** Every text group is stored at two levels:
 
@@ -112,7 +112,7 @@ Matching is done by coordinates (Wikivoyage `{{geo}}` within 60 km), state or Ge
 
 ![How a number becomes words](figures/numbers_as_words.png)
 
-**4.3 Numerical data into words.** Numeric attributes are not passed into the word space raw; they are verbalised through hand-written anchor words so they act as directions in the same space. Each feature has a high-value word list `H` and a low-value word list `L`:
+**4.1 Numerical data into words.** Numeric attributes are not passed into the word space raw; they are verbalised through hand-written anchor words so they act as directions in the same space. Each feature has a high-value word list `H` and a low-value word list `L`:
 
 ```
 anchor = unit(mean_{w in H} v_w) - unit(mean_{w in L} v_w)     # one-sided if L is empty
@@ -128,18 +128,18 @@ Feature groups and examples (full 30-feature and 24-ACS tables are in `docs/DATA
 | `log_pop` | metropolis, crowded, skyscrapers, bustling | town, small, quiet, village |
 | `abs_lat` | cold, winter, northern | tropical, equatorial |
 | `elevation` | mountain, altitude, highland | coastal, seaside, port |
-| `is_capital` | government, parliament, embassies | — (one-sided) |
+| `is_capital` | government, parliament, embassies | none (one-sided) |
 | `c_age_65up` | elderly, retirees, aging | young, youthful |
 | `c_migrant_pct` | immigrants, multicultural, cosmopolitan, expatriates | homogeneous |
 | `c_log_gdp_pc` | wealthy, expensive, luxury | poverty, slums, cheap |
-| `c_rel_muslim` | mosque, islam, minarets | — (one-sided) |
+| `c_rel_muslim` | mosque, islam, minarets | none (one-sided) |
 | `k_temp` | hot, tropical | cold, snow |
 | `k_rain` | rain, humid, monsoon | desert, dry, arid |
-| ACS `age_25_34` | young, professionals, nightlife | — (one-sided) |
-| ACS `tra_transit` | subway, transit, trains | — (one-sided) |
+| ACS `age_25_34` | young, professionals, nightlife | none (one-sided) |
+| ACS `tra_transit` | subway, transit, trains | none (one-sided) |
 | ACS `eco_degree` | educated, university | industrial, factories |
 
-Notes: `c_urban_pct` has no anchor entry and is therefore ignored by `verbalise`; 19 of 24 ACS features have anchors. Numbers can be used alone (`Numbers as words only`, meaning 0.604–0.612), added to text with a small weight, or passed as raw standardised features to linear/neural models. A key finding is that numbers must be **city-level** and weighted low: at weight 0.3 census data looked useless, while at 0.05–0.1 city-level ACS adds +0.007 on US test cities and beats shuffled-census control.
+Notes: `c_urban_pct` has no anchor entry and is therefore ignored by `verbalise`; 19 of 24 ACS features have anchors. Numbers can be used alone (`Numbers as words only`, meaning 0.598 to 0.612 across the three spaces), added to text with a small weight, or passed as raw standardised features to linear/neural models. A key finding is that numbers must be **city-level** and weighted low: at weight 0.3 census data looked useless, while at 0.05–0.1 city-level ACS adds +0.007 on US test cities and beats shuffled-census control.
 
 ## 5. Experiments
 
@@ -213,7 +213,8 @@ Change in meaning when one source is added to `landmarks + reviews + traffic` (W
 | Encyclopedia history | +0.007 [+0.003, +0.012] |
 | City-level US census numbers (US test cities, word2vec, weight tuned on dev) | +0.007 [+0.004, +0.010] |
 | Size, altitude, latitude, capital status | +0.002 [+0.001, +0.003] |
-| Food, climate, country-level age/culture/road deaths | no clear effect |
+| Guidebook food and economy; encyclopedia climate and transport; country-level age, culture and road deaths | no clear effect |
+| Guidebook etiquette; guidebook safety | at most slightly negative (-0.003 and -0.004; the intervals end at or just below zero) |
 | All text sources together | +0.033 [+0.024, +0.043] |
 
 ![What each extra source adds](figures/ablation_add.png)
@@ -254,8 +255,8 @@ What I take from it:
 
 ## 6. Conclusions
 
-1. **WordFit is the best untrained method** and the recommended default. Solving for the whitened vector whose dot products reproduce PPMI distinctiveness consistently beats averaging, is simple, requires no training, and cannot collapse to a name-vector lookup.
-2. **WordFit + name** gives the highest meaning (0.827 in Numberbatch test cities) and is the right choice when the name vector is trustworthy. For hijacked or ambiguous names, use WordFit alone (`--evidence`), which still scores 0.810 and avoids *kyoto → treaty* leakage.
+1. **I recommend WordFit as the best untrained method and default.** Solving for the whitened vector whose dot products reproduce PPMI distinctiveness consistently beats averaging, is simple, requires no training, and cannot collapse to a name-vector lookup.
+2. **I recommend WordFit + name** when the name vector is trustworthy; it gives the highest meaning (0.827 in Numberbatch test cities). For hijacked or ambiguous names, use WordFit alone (`--evidence`), which still scores 0.810 and avoids *kyoto → treaty* leakage.
 3. **Trained models are not worth it for meaning**: ridge, anchored ridge, kNN, contrastive MLP and CityLens all learn "which region is this" and imitate noisy name vectors. CityLens is useful only as a name-matching blend.
 4. **Data matters more than architecture.** The originally listed sources are insufficient; encyclopedic/guidebook overview text, economy, culture, history and city-level census numbers add measurable signal. City-level numbers must be weighted low; country-level numbers are weak proxies. About 1,000 words per city is enough to capture most of the benefit.
 5. **Evaluation must be leak-free.** City names, derived forms, locations and nickname sentences had to be masked; benchmarks had to be independent of training. The remaining limits are listed in Section 8.
@@ -268,6 +269,7 @@ What I take from it:
 - **Time.** Collection takes 2 to 3 hours because public APIs throttle; every collector resumes where it stopped. Scoring all methods is much faster.
 - **Not in the repository.** `data/raw/` and `data/processed/` are git-ignored (about 3.2 GB each). That includes the word spaces, the cached feature objects, `model.npz` and `city_vectors.npz`. The deployed vectors have to be rebuilt with `./run.sh` or, once the data exists, with `python src/cityvec.py build`. What is in the repository is the code, the frozen benchmarks and split (`data/gold/`), and every result file (`results/`).
 - **Figures and tables.** `python src/figures.py` redraws every figure from `results/*.json` (the corpus figure also needs `data/processed/cities.json`). `python src/make_tables.py` rewrites the main results table from `results/final.json`, so the table cannot drift from the result file.
+- **Tooling.** I used Antigravity and Gemini web interface to write the code, run the experiments and draft these documents. The association benchmark was written by an LLM. All the code and all the information was later reviewed, and fixes were made accordingly. Everything reported in this paper was also verified by me. `docs/DECISIONS.md` records why each choice was made.
 
 ## 8. Known weaknesses
 
