@@ -1,0 +1,93 @@
+== evidence groups
+all text                           meaning=0.786 assoc=0.884 nick=0.687 MRR=0.408
+your text (landmarks+reviews+traffic) meaning=0.752 assoc=0.846 nick=0.658 MRR=0.288   d=-0.033 [-0.043,-0.024]
+-- each group alone
+landmarks                          meaning=0.719 assoc=0.812 nick=0.626 MRR=0.184
+reviews                            meaning=0.736 assoc=0.829 nick=0.643 MRR=0.222
+traffic                            meaning=0.680 assoc=0.745 nick=0.616 MRR=0.152
+about                              meaning=0.716 assoc=0.795 nick=0.637 MRR=0.187
+food                               meaning=0.666 assoc=0.743 nick=0.589 MRR=0.095
+economy                            meaning=0.625 assoc=0.689 nick=0.560 MRR=0.074
+safety                             meaning=0.580 assoc=0.637 nick=0.523 MRR=0.028
+culture                            meaning=0.527 assoc=0.558 nick=0.496 MRR=0.008
+w_lead                             meaning=0.685 assoc=0.751 nick=0.619 MRR=0.195
+w_history                          meaning=0.661 assoc=0.725 nick=0.596 MRR=0.163
+w_culture                          meaning=0.669 assoc=0.736 nick=0.601 MRR=0.139
+w_economy                          meaning=0.645 assoc=0.704 nick=0.587 MRR=0.122
+w_climate                          meaning=0.605 assoc=0.655 nick=0.555 MRR=0.073
+w_traffic                          meaning=0.604 assoc=0.654 nick=0.554 MRR=0.098
+-- add ONE group to your text
+about                              meaning=0.769 assoc=0.863 nick=0.674 MRR=0.337   d=+0.016 [+0.011,+0.022]
+food                               meaning=0.754 assoc=0.848 nick=0.660 MRR=0.293   d=+0.002 [-0.003,+0.007]
+economy                            meaning=0.753 assoc=0.847 nick=0.659 MRR=0.292   d=+0.000 [-0.005,+0.006]
+safety                             meaning=0.748 assoc=0.843 nick=0.654 MRR=0.285   d=-0.004 [-0.008,-0.000]
+culture                            meaning=0.750 assoc=0.843 nick=0.656 MRR=0.287   d=-0.003 [-0.005,-0.000]
+w_lead                             meaning=0.771 assoc=0.867 nick=0.676 MRR=0.338   d=+0.019 [+0.014,+0.024]
+w_history                          meaning=0.760 assoc=0.852 nick=0.667 MRR=0.321   d=+0.007 [+0.003,+0.012]
+w_culture                          meaning=0.761 assoc=0.855 nick=0.666 MRR=0.313   d=+0.008 [+0.004,+0.013]
+w_economy                          meaning=0.762 assoc=0.856 nick=0.668 MRR=0.324   d=+0.009 [+0.005,+0.014]
+w_climate                          meaning=0.751 assoc=0.848 nick=0.655 MRR=0.292   d=-0.001 [-0.006,+0.004]
+w_traffic                          meaning=0.754 assoc=0.848 nick=0.660 MRR=0.304   d=+0.002 [-0.001,+0.005]
+-- remove one group from everything
+landmarks                          meaning=0.783 assoc=0.881 nick=0.685 MRR=0.403   d=-0.003 [-0.005,-0.000]
+reviews                            meaning=0.783 assoc=0.879 nick=0.686 MRR=0.396   d=-0.003 [-0.006,-0.000]
+traffic                            meaning=0.784 assoc=0.884 nick=0.684 MRR=0.401   d=-0.002 [-0.004,+0.001]
+about                              meaning=0.779 assoc=0.877 nick=0.680 MRR=0.386   d=-0.007 [-0.010,-0.005]
+food                               meaning=0.785 assoc=0.883 nick=0.687 MRR=0.405   d=-0.001 [-0.003,+0.002]
+economy                            meaning=0.785 assoc=0.884 nick=0.686 MRR=0.408   d=-0.001 [-0.003,+0.002]
+safety                             meaning=0.787 assoc=0.885 nick=0.690 MRR=0.410   d=+0.002 [-0.001,+0.004]
+culture                            meaning=0.787 assoc=0.885 nick=0.688 MRR=0.408   d=+0.001 [+0.000,+0.002]
+w_lead                             meaning=0.780 assoc=0.878 nick=0.682 MRR=0.391   d=-0.006 [-0.008,-0.003]
+w_history                          meaning=0.784 assoc=0.883 nick=0.685 MRR=0.403   d=-0.002 [-0.004,+0.000]
+w_culture                          meaning=0.783 assoc=0.881 nick=0.686 MRR=0.397   d=-0.002 [-0.004,-0.000]
+w_economy                          meaning=0.783 assoc=0.882 nick=0.684 MRR=0.394   d=-0.003 [-0.005,-0.001]
+w_climate                          meaning=0.787 assoc=0.884 nick=0.690 MRR=0.412   d=+0.001 [-0.001,+0.003]
+w_traffic                          meaning=0.786 assoc=0.884 nick=0.688 MRR=0.405   d=+0.000 [-0.001,+0.001]
+== numeric attributes, verbalised
+age (country)                      meaning=0.495 assoc=0.490 nick=0.501 MRR=0.004
+your text + age (country)          meaning=0.751 assoc=0.845 nick=0.658 MRR=0.285   d=-0.001 [-0.002,+0.000]
+culture (country)                  meaning=0.538 assoc=0.557 nick=0.519 MRR=0.012
+your text + culture (country)      meaning=0.752 assoc=0.845 nick=0.659 MRR=0.283   d=+0.000 [-0.001,+0.001]
+traffic (country road deaths)      meaning=0.492 assoc=0.492 nick=0.493 MRR=0.005
+your text + traffic (country road deaths) meaning=0.752 assoc=0.846 nick=0.657 MRR=0.287   d=-0.001 [-0.002,+0.001]
+economy/safety (country)           meaning=0.519 assoc=0.535 nick=0.504 MRR=0.008
+your text + economy/safety (country) meaning=0.753 assoc=0.848 nick=0.658 MRR=0.286   d=+0.000 [-0.001,+0.002]
+climate (city)                     meaning=0.566 assoc=0.585 nick=0.547 MRR=0.011
+your text + climate (city)         meaning=0.753 assoc=0.844 nick=0.662 MRR=0.290   d=+0.001 [-0.001,+0.003]
+size/altitude/latitude/capital (city) meaning=0.566 assoc=0.573 nick=0.558 MRR=0.015
+your text + size/altitude/latitude/capital (city) meaning=0.754 assoc=0.847 nick=0.662 MRR=0.297   d=+0.002 [+0.001,+0.003]
+all numeric                        meaning=0.603 assoc=0.643 nick=0.563 MRR=0.034
+your text + all numeric            meaning=0.756 assoc=0.849 nick=0.662 MRR=0.292   d=+0.003 [+0.002,+0.005]
+== real CITY-level census data (US cities only)
+assoc US cities with benchmark: 30
+nick US cities with benchmark: 166
+your text                          meaning=0.749 assoc=0.849 nick=0.649 MRR=0.288
+age                                meaning=0.527 assoc=0.537 nick=0.516 MRR=0.004
+your text + census age             meaning=0.750 assoc=0.850 nick=0.649 MRR=0.056   d=+0.000 [-0.004,+0.004]
+culture                            meaning=0.540 assoc=0.551 nick=0.528 MRR=0.004
+your text + census culture         meaning=0.753 assoc=0.855 nick=0.652 MRR=0.057   d=+0.004 [-0.001,+0.010]
+traffic                            meaning=0.529 assoc=0.529 nick=0.528 MRR=0.004
+your text + census traffic         meaning=0.754 assoc=0.857 nick=0.651 MRR=0.057   d=+0.005 [-0.000,+0.010]
+economy                            meaning=0.528 assoc=0.524 nick=0.531 MRR=0.004
+your text + census economy         meaning=0.750 assoc=0.849 nick=0.650 MRR=0.057   d=+0.000 [-0.002,+0.003]
+all                                meaning=0.564 assoc=0.582 nick=0.546 MRR=0.005
+your text + census all             meaning=0.755 assoc=0.858 nick=0.652 MRR=0.057   d=+0.006 [+0.001,+0.010]
+   shuffled-census control: 0.747 +- 0.002
+all text                           meaning=0.775 assoc=0.886 nick=0.663 MRR=0.408
+all text + census age              meaning=0.773 assoc=0.885 nick=0.662 MRR=0.064   d=-0.002 [-0.005,+0.001]
+all text + census culture          meaning=0.777 assoc=0.888 nick=0.666 MRR=0.064   d=+0.002 [-0.002,+0.006]
+all text + census traffic          meaning=0.777 assoc=0.889 nick=0.664 MRR=0.063   d=+0.002 [-0.002,+0.006]
+all text + census economy          meaning=0.776 assoc=0.888 nick=0.664 MRR=0.064   d=+0.001 [-0.002,+0.004]
+all text + census all              meaning=0.778 assoc=0.891 nick=0.665 MRR=0.064   d=+0.003 [+0.000,+0.006]
+   shuffled-census control: 0.772 +- 0.002
+== how much text per city?
+30 words: wordfit                  meaning=0.592 assoc=0.635 nick=0.550 MRR=0.073
+30 words: average                  meaning=0.608 assoc=0.651 nick=0.565 MRR=0.078
+100 words: wordfit                 meaning=0.668 assoc=0.729 nick=0.608 MRR=0.156
+100 words: average                 meaning=0.679 assoc=0.738 nick=0.619 MRR=0.152
+300 words: wordfit                 meaning=0.715 assoc=0.795 nick=0.634 MRR=0.246
+300 words: average                 meaning=0.717 assoc=0.794 nick=0.641 MRR=0.219
+1000 words: wordfit                meaning=0.745 assoc=0.836 nick=0.655 MRR=0.281
+1000 words: average                meaning=0.741 assoc=0.825 nick=0.658 MRR=0.238
+3000 words: wordfit                meaning=0.752 assoc=0.846 nick=0.658 MRR=0.286
+3000 words: average                meaning=0.743 assoc=0.828 nick=0.659 MRR=0.240
